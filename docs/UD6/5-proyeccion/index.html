@@ -3699,8 +3699,10 @@
 <p>De hecho pueden incluir constantes e incluso operaciones que no impliquen a las columnas en absoluto, donde la respuesta será un resultado que se repetirá en todas las filas de la respuesta. Obviamente esta opción tiene aplicaciones muy limitadas y concretas, por lo que por el momento resulta irrelevante.</p>
 <p>Las operaciones aritméticas <code>+</code> (suma), <code>-</code> (resta), <code>*</code> (multiplicación), <code>/</code> (división), <code>%</code> (módulo) y <code>^</code> (potenciación) son las más típicas, y se pueden utilizar para hacer cálculos en las consultas. Cabe tener en cuenta que no modifican los datos originales en absoluto ni se almacenan en ningún sitio, simplemente se muestran en la respuesta de la consulta.</p>
 <p>La prioridad de los operadores es la habitual en matemáticas: tienen más prioridad la multiplicación y división, después la suma y la resta. En caso de igualdad de prioridad, se realiza primero la operación que esté más a la izquierda. Como es lógico se puede evitar cumplir esa prioridad usando paréntesis; el interior de los paréntesis es lo que se ejecuta primero.</p>
-<p>!!! note "Nota
-    Cuando se usan expresiones en las columnas de la proyección, su nombre en la respuesta es la propia expresión, lo que muchas veces resulta poco práctico e incluso confuso. Por ello <strong>lo más habitual es usar alias en las columnas con operaciones o funciones</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Cuando se usan expresiones en las columnas de la proyección, su nombre en la respuesta es la propia expresión, lo que muchas veces resulta poco práctico e incluso confuso. Por ello <strong>lo más habitual es usar alias en las columnas con operaciones o funciones</strong>.</p>
+</div>
 <p>Mostramos ahora todos los datos de la tabla <code>producto</code> más el <code>precio</code> con IVA.</p>
 <div class="language-text cmd highlight"><pre><span></span><code><span id="__span-4-1">mysql&gt; SELECT *, precio*1.21 FROM producto;
 </span><span id="__span-4-2">+----------+---------------------+--------+-------------+
