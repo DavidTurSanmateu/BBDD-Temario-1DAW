@@ -1,5 +1,5 @@
-CREATE DATABASE ud6_departamentos CHARACTER SET utf8mb4 COLLATE utf8mb4_es_0900_as_cs;
-USE ud6_departamentos;
+CREATE DATABASE ud6_empresa CHARACTER SET utf8mb4 COLLATE utf8mb4_es_0900_as_cs;
+USE ud6_empresa;
 
 CREATE TABLE departamentos (
     cod_dpt VARCHAR(5) PRIMARY KEY,
