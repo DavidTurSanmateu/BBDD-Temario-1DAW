@@ -3600,11 +3600,11 @@
 </span><span id="__span-0-9">3 rows in set (0,00 sec)
 </span></code></pre></div>
 <p>Si se tienen los permisos suficientes, incluso se pueden consultar tablas de otras bases de datos, incluyendo el nombre de la base de datos antes del nombre de la tabla separados por un punto. Vamos a consultar de nuevo la tabla pero conectados desde la otra base de datos.</p>
-<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-1-1">mysql&gt; USE db_tienda_informatica
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-1-1">mysql&gt; USE ud6_tienda_juguetes
 </span><span id="__span-1-2">Database changed
 </span><span id="__span-1-3">
 </span><span id="__span-1-4"><span class="hll">mysql&gt; SELECT * FROM proyectos;
-</span></span><span id="__span-1-5"><span class="hll">ERROR 1146 (42S02): Table 'db_tienda_informatica.proyectos' doesn't exist
+</span></span><span id="__span-1-5"><span class="hll">ERROR 1146 (42S02): Table 'ud6_tienda_juguetes.proyectos' doesn't exist
 </span></span><span id="__span-1-6">mysql&gt; SELECT * FROM db_empresa.proyectos;
 </span><span id="__span-1-7">+----------+---------------------------+--------------+------+-------------+
 </span><span id="__span-1-8">| cod_proy | nombre                    | fecha_inicio | dpto | responsable |
