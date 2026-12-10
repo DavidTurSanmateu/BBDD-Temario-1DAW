@@ -11,8 +11,10 @@
         <link rel="canonical" href="https://davidtursanmateu.github.io/BBDD-Temario-1DAW/UD6/ejA/">
       
       
-        <link rel="prev" href="../10-limitar-filas/">
+        <link rel="prev" href="../bibliografia/">
       
+      
+        <link rel="next" href="../ejB/">
       
       
         
@@ -3315,7 +3317,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../bibliografia.md" class="md-nav__link">
+      <a href="../11-join/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Consultas multitabla. JOIN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-groupby/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Agrupamientos. GROUP BY
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-having/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Filtrado de grupos. HAVING
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliografia/" class="md-nav__link">
         
   
   
@@ -3506,6 +3592,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#bateria-de-consultas-a4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batería de consultas A.4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bateria-de-consultas-a5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batería de consultas A.5
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3515,6 +3623,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3608,6 +3744,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#bateria-de-consultas-a4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batería de consultas A.4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bateria-de-consultas-a5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batería de consultas A.5
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3679,7 +3837,7 @@
 </div>
 </div>
 </div>
-<p>Realiza las siguientes consultas:</p>
+<p>Realiza las siguientes consultas, aplicando las sentencias y cláusulas vistas hasta el apartado 10:</p>
 <h3 id="bateria-de-consultas-a1">Batería de consultas A.1</h3>
 <ol>
 <li>
@@ -3738,6 +3896,38 @@
 <li>Mostrar el código de cliente, la forma de pago, la fecha y la cantidad de los pagos realizados mediante PayPal, Transferencia o Cheque, durante el año 2025, cuyo importe sea superior a 1.000 euros o inferior a 200 euros. Añadir una columna calculada que muestre la cantidad incrementada un 5 %, utilizando el alias cantidad_incrementada. Ordenar por forma de pago y cantidad descendente.</li>
 <li>Mostrar el nombre, los apellidos, el puesto, la extensión y el correo electrónico de los empleados que tengan asignado un puesto, cuyo nombre comience por A o cuyo primer apellido termine en z, y cuyo correo electrónico contenga la letra e. Excluir los empleados cuyo puesto sea Representante Ventas o Secretario. Ordenar alfabéticamente por puesto y primer apellido.</li>
 <li>Mostrar el código, nombre, gama, proveedor, cantidad en stock, precio de venta y precio del proveedor de los productos cuyo nombre comience por una letra comprendida entre la A y la M, que no pertenezcan a las gamas Ornamentales ni Frutales, tengan una cantidad en stock superior a 25 unidades y cuyo precio de venta esté comprendido entre 40 y 500 euros, ambos incluidos. Excluir los productos cuyo precio del proveedor sea nulo y mostrar únicamente aquellos cuyo precio de venta sea superior al triple del precio del proveedor. Añadir dos columnas calculadas: el margen entre el precio de venta y el precio del proveedor, utilizando el alias margen, y el valor total del stock, utilizando el alias valor_stock. Ordenar por margen descendente y, en caso de empate, por valor total del stock descendente.</li>
+</ol>
+<h3 id="bateria-de-consultas-a4">Batería de consultas A.4</h3>
+<ol start="31">
+<li>Mostrar el código y el nombre de los 10 primeros productos según el orden alfabético de su nombre. En caso de nombres repetidos, ordenar por código.</li>
+<li>Mostrar el nombre, la ciudad y el país de los 5 primeros clientes de un listado ordenado alfabéticamente por nombre de cliente y, en caso de coincidencia, por código.</li>
+<li>Mostrar el nombre, los apellidos y el puesto de los empleados que ocupan las posiciones 6 a 10 en un listado ordenado por primer apellido, segundo apellido, nombre y código.</li>
+<li>Mostrar el precio de venta más alto de todos los productos, en una columna denominada "Precio_maximo". Resolverlo sin utilizar funciones agregadas.</li>
+<li>Mostrar la fecha del primer pedido registrado, utilizando <code>LIMIT</code>. Comprobar el resultado con una segunda consulta que utilice una función agregada.</li>
+<li>Mostrar el límite de crédito más bajo de los clientes, utilizando <code>LIMIT</code>. Ten en cuenta cómo se ordenan los valores nulos.</li>
+<li>Mostrar la fecha de entrega más antigua de los pedidos en estado Entregado, utilizando <code>LIMIT</code>. Recuerda que hemos detectado pedidos entregados sin fecha de entrega.</li>
+<li>Mostrar los 5 precios de venta distintos más altos de la gama "Herramientas".</li>
+<li>Mostrar el segundo límite de crédito más alto que tiene algún cliente. Si varios clientes comparten el límite más alto, este solo debe contar una vez.</li>
+<li>Los productos se van a publicar en un catálogo con 15 productos por página. Mostrar el código, nombre, gama y precio de venta de los productos de la tercera página, ordenando por gama, nombre y código.</li>
+</ol>
+<h3 id="bateria-de-consultas-a5">Batería de consultas A.5</h3>
+<ol start="41">
+<li>Mostrar el mayor beneficio por unidad (precio de venta menos precio del proveedor) que se puede obtener con un producto de la gama "Frutales" que tenga stock. Utilizar <code>LIMIT</code> y el alias beneficio.</li>
+<li>Mostrar las 3 mayores valoraciones de almacén distintas (cantidad en stock multiplicada por precio del proveedor) de los productos de la gama "Herramientas", en una columna denominada "Importe". Excluir los productos sin precio de proveedor.</li>
+<li>Mostrar los 3 importes distintos más altos de los pagos realizados mediante PayPal o Transferencia durante el año 2025. Añadir una columna calculada que muestre cada importe incrementado un 5 %, utilizando el alias cantidad_incrementada.</li>
+<li>Mostrar la fecha de pedido más reciente de entre los pedidos que se entregaron después de la fecha esperada.</li>
+<li>Mostrar el código, nombre, cantidad en stock y precio de venta con un 21 % de incremento (precio_iva) de los productos cuyo nombre contenga la letra a, que no pertenezcan a las gamas Ornamentales ni Frutales y que tengan entre 100 y 500 unidades en stock. Ordenar por precio_iva descendente y por código, y mostrar únicamente las filas 11 a 15.</li>
+<li>Ejecuta la siguiente consulta y explica su resultado. ¿Calcula la suma de los precios de los 10 primeros productos? Justifica la respuesta.</li>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">precio_venta</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">producto</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span></code></pre></div>
+<li>Se quiere mostrar el listado de productos de la gama "Herramientas" en páginas de 5 productos, ordenado por nombre y código. Primero, obtener con una consulta cuántos productos hay en la gama. Después, calcular cuántas páginas se necesitan y mostrar únicamente la última.</li>
+<li>Un compañero utiliza la siguiente consulta para saber cuál es el producto más caro:</li>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><span class="k">SELECT</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">precio_venta</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">producto</span>
+</span><span id="__span-3-2"><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">precio_venta</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Explica por qué es una mala práctica. Obtén correctamente el precio máximo y, con una segunda consulta, cuenta cuántos productos tienen ese precio.</p>
+<li>Mostrar el nombre, gama y precio de venta de <strong>todos</strong> los productos que tengan el segundo precio de venta más alto. Puedes utilizar dos consultas: la primera para obtener ese precio y la segunda para mostrar los productos, escribiendo a mano el valor obtenido. ¿Qué inconveniente tiene esta solución si cambian los precios?</li>
+<li>Mostrar el segundo mayor valor distinto del margen total del stock (cantidad en stock multiplicada por la diferencia entre el precio de venta y el precio del proveedor), con el alias margen_total. Considerar solo los productos cuyo nombre comience por una letra entre la A y la M, que no pertenezcan a las gamas Ornamentales ni Frutales, tengan más de 25 unidades en stock, un precio de venta entre 40 y 500 euros (ambos incluidos) y superior al doble del precio del proveedor.</li>
 </ol>
 
 
