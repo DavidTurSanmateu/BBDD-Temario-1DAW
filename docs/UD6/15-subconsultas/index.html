@@ -1,0 +1,4377 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://davidtursanmateu.github.io/BBDD-Temario-1DAW/UD6/15-subconsultas/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>15. Subconsultas - Bases de datos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1%207.775V2.75C1%201.784%201.784%201%202.75%201h5.025c.464%200%20.91.184%201.238.513l6.25%206.25a1.75%201.75%200%200%201%200%202.474l-5.026%205.026a1.75%201.75%200%200%201-2.474%200l-6.25-6.25A1.75%201.75%200%200%201%201%207.775m1.5%200c0%20.066.026.13.073.177l6.25%206.25a.25.25%200%200%200%20.354%200l5.025-5.025a.25.25%200%200%200%200-.354l-6.25-6.25a.25.25%200%200%200-.177-.073H2.75a.25.25%200%200%200-.25.25ZM6%205a1%201%200%201%201%200%202%201%201%200%200%201%200-2%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2.5%201.75v11.5c0%20.138.112.25.25.25h3.17a.75.75%200%200%201%200%201.5H2.75A1.75%201.75%200%200%201%201%2013.25V1.75C1%20.784%201.784%200%202.75%200h8.5C12.216%200%2013%20.784%2013%201.75v7.736a.75.75%200%200%201-1.5%200V1.75a.25.25%200%200%200-.25-.25h-8.5a.25.25%200%200%200-.25.25m13.274%209.537zl-4.557%204.45a.75.75%200%200%201-1.055-.008l-1.943-1.95a.75.75%200%200%201%201.062-1.058l1.419%201.425%204.026-3.932a.75.75%200%201%201%201.048%201.074M4.75%204h4.5a.75.75%200%200%201%200%201.5h-4.5a.75.75%200%200%201%200-1.5M4%207.75A.75.75%200%200%201%204.75%207h2a.75.75%200%200%201%200%201.5h-2A.75.75%200%200%201%204%207.75%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M0%208a8%208%200%201%201%2016%200A8%208%200%200%201%200%208m8-6.5a6.5%206.5%200%201%200%200%2013%206.5%206.5%200%200%200%200-13M6.5%207.75A.75.75%200%200%201%207.25%207h1a.75.75%200%200%201%20.75.75v2.75h.25a.75.75%200%200%201%200%201.5h-2a.75.75%200%200%201%200-1.5h.25v-2h-.25a.75.75%200%200%201-.75-.75M8%206a1%201%200%201%201%200-2%201%201%200%200%201%200%202%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M3.499.75a.75.75%200%200%201%201.5%200v.996C5.9%202.903%206.793%203.65%207.662%204.376l.24.202c-.036-.694.055-1.422.426-2.163C9.1.873%2010.794-.045%2012.622.26%2014.408.558%2016%201.94%2016%204.25c0%201.278-.954%202.575-2.44%202.734l.146.508.065.22c.203.701.412%201.455.476%202.226.142%201.707-.4%203.03-1.487%203.898C11.714%2014.671%2010.27%2015%208.75%2015h-6a.75.75%200%200%201%200-1.5h1.376a4.5%204.5%200%200%201-.563-1.191%203.84%203.84%200%200%201-.05-2.063%204.65%204.65%200%200%201-2.025-.293.75.75%200%200%201%20.525-1.406c1.357.507%202.376-.006%202.698-.318l.009-.01a.747.747%200%200%201%201.06%200%20.75.75%200%200%201-.012%201.074c-.912.92-.992%201.835-.768%202.586.221.74.745%201.337%201.196%201.621H8.75c1.343%200%202.398-.296%203.074-.836.635-.507%201.036-1.31.928-2.602-.05-.603-.216-1.224-.422-1.93l-.064-.221c-.12-.407-.246-.84-.353-1.29a2.4%202.4%200%200%201-.507-.441%203.1%203.1%200%200%201-.633-1.248.75.75%200%200%201%201.455-.364c.046.185.144.436.31.627.146.168.353.305.712.305.738%200%201.25-.615%201.25-1.25%200-1.47-.95-2.315-2.123-2.51-1.172-.196-2.227.387-2.706%201.345-.46.92-.27%201.774.019%203.062l.042.19.01.05c.348.443.666.949.94%201.553a.75.75%200%201%201-1.365.62c-.553-1.217-1.32-1.94-2.3-2.768L6.7%205.527c-.814-.68-1.75-1.462-2.692-2.619a3.7%203.7%200%200%200-1.023.88c-.406.495-.663%201.036-.722%201.508.116.122.306.21.591.239.388.038.797-.06%201.032-.19a.75.75%200%200%201%20.728%201.31c-.515.287-1.23.439-1.906.373-.682-.067-1.473-.38-1.879-1.193L.75%205.677V5.5c0-.984.48-1.94%201.077-2.664.46-.559%201.05-1.055%201.673-1.353z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M13.78%204.22a.75.75%200%200%201%200%201.06l-7.25%207.25a.75.75%200%200%201-1.06%200L2.22%209.28a.75.75%200%200%201%20.018-1.042.75.75%200%200%201%201.042-.018L6%2010.94l6.72-6.72a.75.75%200%200%201%201.06%200%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M0%208a8%208%200%201%201%2016%200A8%208%200%200%201%200%208m8-6.5a6.5%206.5%200%201%200%200%2013%206.5%206.5%200%200%200%200-13M6.92%206.085h.001a.749.749%200%201%201-1.342-.67c.169-.339.436-.701.849-.977C6.845%204.16%207.369%204%208%204a2.76%202.76%200%200%201%201.637.525c.503.377.863.965.863%201.725%200%20.448-.115.83-.329%201.15-.205.307-.47.513-.692.662-.109.072-.22.138-.313.195l-.006.004a6%206%200%200%200-.26.16%201%201%200%200%200-.276.245.75.75%200%200%201-1.248-.832c.184-.264.42-.489.692-.661q.154-.1.313-.195l.007-.004c.1-.061.182-.11.258-.161a1%201%200%200%200%20.277-.245C8.96%206.514%209%206.427%209%206.25a.61.61%200%200%200-.262-.525A1.27%201.27%200%200%200%208%205.5c-.369%200-.595.09-.74.187a1%201%200%200%200-.34.398M9%2011a1%201%200%201%201-2%200%201%201%200%200%201%202%200%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M6.457%201.047c.659-1.234%202.427-1.234%203.086%200l6.082%2011.378A1.75%201.75%200%200%201%2014.082%2015H1.918a1.75%201.75%200%200%201-1.543-2.575Zm1.763.707a.25.25%200%200%200-.44%200L1.698%2013.132a.25.25%200%200%200%20.22.368h12.164a.25.25%200%200%200%20.22-.368Zm.53%203.996v2.5a.75.75%200%200%201-1.5%200v-2.5a.75.75%200%200%201%201.5%200M9%2011a1%201%200%201%201-2%200%201%201%200%200%201%202%200%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2.344%202.343za8%208%200%200%201%2011.314%2011.314A8.002%208.002%200%200%201%20.234%2010.089a8%208%200%200%201%202.11-7.746m1.06%2010.253a6.5%206.5%200%201%200%209.108-9.275%206.5%206.5%200%200%200-9.108%209.275M6.03%204.97%208%206.94l1.97-1.97a.749.749%200%200%201%201.275.326.75.75%200%200%201-.215.734L9.06%208l1.97%201.97a.749.749%200%200%201-.326%201.275.75.75%200%200%201-.734-.215L8%209.06l-1.97%201.97a.749.749%200%200%201-1.275-.326.75.75%200%200%201%20.215-.734L6.94%208%204.97%206.03a.75.75%200%200%201%20.018-1.042.75.75%200%200%201%201.042-.018%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M9.504.43a1.516%201.516%200%200%201%202.437%201.713L10.415%205.5h2.123c1.57%200%202.346%201.909%201.22%203.004l-7.34%207.142a1.25%201.25%200%200%201-.871.354h-.302a1.25%201.25%200%200%201-1.157-1.723L5.633%2010.5H3.462c-1.57%200-2.346-1.909-1.22-3.004zm1.047%201.074L3.286%208.571A.25.25%200%200%200%203.462%209H6.75a.75.75%200%200%201%20.694%201.034l-1.713%204.188%206.982-6.793A.25.25%200%200%200%2012.538%207H9.25a.75.75%200%200%201-.683-1.06l2.008-4.418.003-.006-.004-.009-.006-.006-.008-.001q-.005%200-.009.004%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.72.22a.75.75%200%200%201%201.06%200l1%20.999a3.5%203.5%200%200%201%202.441%200l.999-1a.748.748%200%200%201%201.265.332.75.75%200%200%201-.205.729l-.775.776c.616.63.995%201.493.995%202.444v.327q0%20.15-.025.292c.408.14.764.392%201.029.722l1.968-.787a.75.75%200%200%201%20.556%201.392L13%207.258V9h2.25a.75.75%200%200%201%200%201.5H13v.5q-.002.615-.141%201.186l2.17.868a.75.75%200%200%201-.557%201.392l-2.184-.873A5%205%200%200%201%208%2016a5%205%200%200%201-4.288-2.427l-2.183.873a.75.75%200%200%201-.558-1.392l2.17-.868A5%205%200%200%201%203%2011v-.5H.75a.75.75%200%200%201%200-1.5H3V7.258L.971%206.446a.75.75%200%200%201%20.558-1.392l1.967.787c.265-.33.62-.583%201.03-.722a1.7%201.7%200%200%201-.026-.292V4.5c0-.951.38-1.814.995-2.444L4.72%201.28a.75.75%200%200%201%200-1.06m.53%206.28a.75.75%200%200%200-.75.75V11a3.5%203.5%200%201%200%207%200V7.25a.75.75%200%200%200-.75-.75ZM6.173%205h3.654A.17.17%200%200%200%2010%204.827V4.5a2%202%200%201%200-4%200v.327c0%20.096.077.173.173.173%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5%205.782V2.5h-.25a.75.75%200%200%201%200-1.5h6.5a.75.75%200%200%201%200%201.5H11v3.282l3.666%205.76C15.619%2013.04%2014.543%2015%2012.767%2015H3.233c-1.776%200-2.852-1.96-1.899-3.458Zm-2.4%206.565a.75.75%200%200%200%20.633%201.153h9.534a.75.75%200%200%200%20.633-1.153L12.225%2010.5h-8.45ZM9.5%202.5h-3V6c0%20.143-.04.283-.117.403L4.73%209h6.54L9.617%206.403A.75.75%200%200%201%209.5%206Z%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1.75%202.5h10.5a.75.75%200%200%201%200%201.5H1.75a.75.75%200%200%201%200-1.5m4%205h8.5a.75.75%200%200%201%200%201.5h-8.5a.75.75%200%200%201%200-1.5m0%205h8.5a.75.75%200%200%201%200%201.5h-8.5a.75.75%200%200%201%200-1.5M2.5%207.75v6a.75.75%200%200%201-1.5%200v-6a.75.75%200%200%201%201.5%200%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto,+sans-serif:300,300i,400,400i,700,700i%7CCourier+New,+monospace:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto, sans-serif";--md-code-font:"Courier New, monospace"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/styles.css">
+    
+      <link rel="stylesheet" href="../../css/toc-toggle.css">
+    
+      <link rel="stylesheet" href="../../css/print-site.css">
+    
+      <link rel="stylesheet" href="../../css/print-site-material.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#15-subconsultas" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Bases de datos" class="md-header__button md-logo" aria-label="Bases de datos" data-md-component="logo">
+      
+  <img src="../../img/logo-bbdd.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Bases de datos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              15. Subconsultas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Bases de datos" class="md-nav__button md-logo" aria-label="Bases de datos" data-md-component="logo">
+      
+  <img src="../../img/logo-bbdd.png" alt="logo">
+
+    </a>
+    Bases de datos
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tema 1. Introducción a las bases de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tema 1. Introducción a las bases de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_1" id="__nav_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenidos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contenidos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/1-sistemas-almac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Sistemas de almacenamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/2-ficheros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Ficheros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/3-bbdd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Bases de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/4-sgbd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. SGBD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/5-arquitectura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Arquitectura de niveles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/6-bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bibliografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Actividades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/ej1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividad 1 - Práctica no evaluable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/ej2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividad 2 - Práctica no evaluable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tema 2. Modelo conceptual (E-R)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tema 2. Modelo conceptual (E-R)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenidos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contenidos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/1-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. ¿Qué es una base de datos?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/2-sgbd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Principales sistemas gestores de bases de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/3-creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Creación de una base de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/4-modelo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Modelo conceptual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/5-restricciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Restricciones de integridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/6-ent-debiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Entidades débiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/7-er-ext/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Modelo E-R ampliado. Generalización/Especialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/8-agregacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Agregación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/9-bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bibliografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Actividades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/ej1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividad inicial - Actividad de clase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/ejA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/ejB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/ej3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividad inicial - Agregación y Especialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/ejC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín C
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/anexo1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexo 1. Ejemplos de Participación y Cardinalidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/anexo2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexo 2. Procedimiento del diseño conceptual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/anexo3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexo 3. Resumen Modelo E-R
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tema 3. Modelo lógico relacional
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tema 3. Modelo lógico relacional
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenidos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contenidos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/1-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Modelo lógico relacional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/2-elementos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Elementos del modelo relacional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/3-restricciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Restricciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/4-paso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Paso del Modelo Conceptual al Lógico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/5-dependencia-funcional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Dependencias funcionales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/6-normalizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Normalización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/7-ejemplo-normalizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Ejemplo completo de normalización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/-bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bibliografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Actividades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/ejA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/ejB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/ejC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín C
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/anexo1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexo 1. Resumen de las transformaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tema 4. Modelo Físico. DDL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tema 4. Modelo Físico. DDL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenidos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contenidos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4/1-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción al Modelo Físico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4/2-instalar-mysql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Instalación de MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4/3-crear-bbdd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Creación de una base de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4/4-creacion-tablas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Creación de tablas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4/5-modificacion-tablas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Modificación de tablas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4/6-borrado-tablas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Borrado de tablas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4/7-diccionario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Diccionario de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4/8-bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bibliografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Actividades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4/ejA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4/ejB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repaso 1ª evaluación
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Repaso 1ª evaluación
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4-RepasoEv1/laboratorio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Laboratorio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD4-RepasoEv1/hospital/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Hospital
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tema 5. Modelo Físico. DML
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tema 5. Modelo Físico. DML
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenidos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contenidos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD5/1-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD5/2-insercion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inserción de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD5/3-modificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Modificación de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD5/4-borrado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Borrado de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD5/5-transacciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Transacciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD5/6-indices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Índices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD5/7-bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bibliografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Actividades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD5/ejA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD5/ejB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD5/ejC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín C
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tema 6. Modelo Físico. DQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tema 6. Modelo Físico. DQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenidos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contenidos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-dql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. DQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3-select/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. SELECT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4-from/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. FROM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5-proyeccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Proyección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6-where/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. WHERE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7-ordenacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Ordenación de filas en la respuesta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../8-indices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Índices, ordenación y eficiencia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../9-funciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Funciones agregadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-limitar-filas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limitar las filas mostradas en la respuesta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-join/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Consultas multitabla. JOIN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-groupby/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Agrupamientos. GROUP BY
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-having/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Filtrado de grupos. HAVING
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bibliografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Actividades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades - Boletín B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#151-en-la-proyeccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.1. En la proyección
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15.1. En la proyección">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-1-subconsulta-no-correlacionada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 1: subconsulta no correlacionada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-2-subconsulta-correlacionada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 2: subconsulta correlacionada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#152-en-el-filtrado-wherehaving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2. En el filtrado (WHERE/HAVING)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15.2. En el filtrado (WHERE/HAVING)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1521-operadores-para-varias-filas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2.1. Operadores para varias filas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15.2.1. Operadores para varias filas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#not-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [NOT] IN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ALL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anysome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ANY/SOME
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#not-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [NOT] EXISTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#153-en-el-from-tablas-derivadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.3. En el FROM. Tablas derivadas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15.3. En el FROM. Tablas derivadas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#154-dql-en-sentencias-dml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4. DQL en sentencias DML
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15.4. DQL en sentencias DML">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1541-insert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4.1. INSERT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1542-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4.2. UPDATE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1543-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4.3. DELETE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="15-subconsultas">15. Subconsultas</h1>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Una <strong>subconsulta</strong> es una instrucción <code>SELECT</code> anidada dentro de otra consulta o DML (<code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code>). <strong>Se escribe cada subconsulta entre paréntesis</strong> y pueden usarse en la proyección, en el <code>FROM</code> y en el filtrado (<code>WHERE</code>/<code>HAVING</code>) de las consultas.</p>
+</div>
+<p>Las subconsultas son muy útiles para realizar consultas más complejas, puesto que permiten realizar operaciones sobre los resultados de otras consultas; por ejemplo, de este modo se pueden por fin encadenar funciones agregadas. Además resultan muy versátiles, puesto que pueden contener campos de las tablas de la consulta en la que estén incluidas e incluso se pueden anidar, es decir, una subconsulta puede contener a su vez otra subconsulta.</p>
+<p>Existen 2 tipos de subconsultas que funcionan de modo diferente:</p>
+<ul>
+<li><strong>Correlacionadas</strong>: <em>usan campos de la consulta principal</em>, por tanto, <em>se ejecutan una vez por cada fila</em> de la consulta principal, ya que su resultado depende de los valores de la fila sobre la que se ejecutan.</li>
+<li><strong>No correlacionadas</strong>: <em>son independientes de la consulta principal</em>. Son las más comunes y <em>se ejecutan una única vez</em> para toda la consulta, al no depender de los valores de esta.</li>
+</ul>
+<p>La eficiencia de las subconsultas correlacionadas es mucho menor que la de las no correlacionadas, pero otorgan una gran flexibilidad para diseñar consultas y resultan imprescindibles en ciertos casos.</p>
+<h2 id="151-en-la-proyeccion">15.1. En la proyección</h2>
+<p>Se pueden incluir subconsultas en la proyección para mostrar el resultado de una operación sobre los datos de la tabla u otras tablas. Por ejemplo, es muy típico usarlas para mostrar u operar con el resultado de una función agregada, como la suma, la media, el máximo o el mínimo de una columna.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p><strong>Las subconsultas en la proyección deben devolver una única columna y un solo valor (fila).</strong></p>
+</div>
+<p>Esto resulta evidente, puesto que el resultado de la subconsulta se mostrará en una columna de la respuesta de la consulta, y por tanto no puede mostrar varias columnas a la vez ni devolver más de un valor por fila. La excepción a esto es cuando se anidan consultas: mientras la consulta incluida directamente en la proyección debe cumplir esta restricción, las anidadas podrían devolver varias filas y columnas, siempre que no estén también en la proyección de otra subconsulta.</p>
+<p>Para comprender cómo funcionan las subconsultas lo mejor es analizar algunos ejemplos.</p>
+<h3 id="ejemplo-1-subconsulta-no-correlacionada">Ejemplo 1: subconsulta no correlacionada</h3>
+<p>Supongamos que queremos para cada producto el <code>nombre_prod</code>, el <code>precio</code> y la diferencia entre ese precio y el precio medio de los productos.</p>
+<p>Para calcular el precio medio emplearemos una subconsulta:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><span class="k">SELECT</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">precio</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">producto</span><span class="p">;</span>
+</span></code></pre></div>
+<p>El uso de alias en esta consulta es opcional. Aunque se use la tabla <code>producto</code> 2 veces, como la subconsulta no se relaciona con la consulta principal (no correlacionada) no hay ambigüedad y los campos se pueden usar sin prefijos, por lo que el alias no le aporta nada al SGBD. Sin embargo, es recomendable usar alias siempre que se use una tabla más de una vez en una consulta, puesto que facilita la identificación de a qué tabla se refiere cada campo.</p>
+<p>Aunque no es necesario, tampoco es mala idea usar alias y prefijos siempre que se usan distintas tablas en las consultas para facilitar la identificación de los campos, aunque no entren en conflicto.</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-1-1">mysql&gt; SELECT P1.nombre_prod, P1.precio, P1.precio - (SELECT AVG(P2.precio)
+</span><span id="__span-1-2">mysql&gt;                                                FROM producto P2) AS Diferencia
+</span><span id="__span-1-3">mysql&gt; FROM producto P1;
+</span><span id="__span-1-4">+---------------------+--------+------------+
+</span><span id="__span-1-5">| nombre_prod         | precio | Diferencia |
+</span><span id="__span-1-6">+---------------------+--------+------------+
+</span><span id="__span-1-7">| AVION FK20          |  31.75 |  12.857143 |
+</span><span id="__span-1-8">| BOLA BOOM           |  22.20 |   3.307143 |
+</span><span id="__span-1-9">| HOOP MUSICAL        |  12.80 |  -6.092857 |
+</span><span id="__span-1-10">| NAIPES PETER PARKER |   3.00 | -15.892857 |
+</span><span id="__span-1-11">| PATINETE 3 RUEDAS   |  22.50 |   3.607143 |
+</span><span id="__span-1-12">| PELUCHE MAYA        |  15.00 |  -3.892857 |
+</span><span id="__span-1-13">| PETER PAN           |  25.00 |   6.107143 |
+</span><span id="__span-1-14">+---------------------+--------+------------+
+</span><span id="__span-1-15">7 rows in set (0,00 sec)
+</span></code></pre></div>
+<p>Es muy importante comprender el proceso interno que sigue el SGBD para realizar las consultas y subconsultas, sobre todo para comprender el funcionamiento de las subconsultas correlacionadas o para cuando se combinan con agrupamientos y anidaciones. El proceso que sigue el SGBD para resolver esta consulta es el siguiente:</p>
+<ol>
+<li><em>Resuelve la subconsulta</em> obteniendo el precio medio de los productos.<ol>
+<li><em>Resuelve el <code>FROM</code></em>, obteniendo la tabla <code>producto</code> para la subconsulta.</li>
+<li>Puesto que <em>no hay condiciones en el <code>WHERE</code>, se resuelve la proyección</em>, obteniendo el precio medio de los productos.</li>
+<li>Este valor estará disponible para la consulta principal sin calcularse de nuevo.</li>
+</ol>
+</li>
+<li><em>Resuelve la consulta principal, empieza por el <code>FROM</code></em>, obteniendo la tabla <code>producto</code>.</li>
+<li>Puesto que <em>no hay condiciones en el <code>WHERE</code>, se resuelve la proyección</em>, mostrando <code>nombre_prod</code>, <code>precio</code> y calculando <code>Diferencia</code>.</li>
+</ol>
+<h3 id="ejemplo-2-subconsulta-correlacionada">Ejemplo 2: subconsulta correlacionada</h3>
+<p>Supongamos ahora que deseamos mostrar la referencia, el nombre y las unidades vendidas de cada producto ordenados por la referencia del producto. Para calcular las unidades vendidas emplearemos una subconsulta correlacionada que sume la cantidad del producto <code>ref_prod</code> de la fila en la que se ejecuta:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-2-1">mysql&gt; SELECT P.ref_prod, P.nombre_prod, (SELECT SUM(D.cantidad)
+</span><span id="__span-2-2">mysql&gt;                                    FROM detalle_pedido D
+</span><span id="__span-2-3">mysql&gt;                                    WHERE D.ref_prod = P.ref_prod) AS num_ventas
+</span><span id="__span-2-4">mysql&gt; FROM producto P
+</span><span id="__span-2-5">mysql&gt; ORDER BY P.ref_prod;
+</span><span id="__span-2-6">+----------+---------------------+------------+
+</span><span id="__span-2-7">| ref_prod | nombre_prod         | num_ventas |
+</span><span id="__span-2-8">+----------+---------------------+------------+
+</span><span id="__span-2-9">| AFK11    | AVION FK20          |         42 |
+</span><span id="__span-2-10">| BB75     | BOLA BOOM           |         17 |
+</span><span id="__span-2-11">| HM12     | HOOP MUSICAL        |         10 |
+</span><span id="__span-2-12">| NPP10    | NAIPES PETER PARKER |         13 |
+</span><span id="__span-2-13">| P3R20    | PATINETE 3 RUEDAS   |         43 |
+</span><span id="__span-2-14">| PM30     | PELUCHE MAYA        |         20 |
+</span><span id="__span-2-15">| PT50     | PETER PAN           |       NULL |
+</span><span id="__span-2-16">+----------+---------------------+------------+
+</span><span id="__span-2-17">7 rows in set (0,00 sec)
+</span></code></pre></div>
+<p>El producto <em>PT50</em> no tiene resultado porque no está en ningún pedido; es decir, nunca se ha pedido. Un caso así no devuelve <code>0</code> ya que esa fila se elimina en el <code>JOIN</code>; esa ejecución de la subconsulta no devuelve nada.</p>
+<p>Se puede observar que la subconsulta calcula la suma de la <code>cantidad</code> de productos pedidos sobre la tabla <code>detalle_pedido</code> filtrando que <strong>la <code>ref_prod</code> sea la misma que en la tabla de la consulta principal</strong>, por tanto, la subconsulta es correlacionada. Se ejecuta una vez en cada fila de la consulta principal, ya que la suma de la subconsulta cambia según el <code>P.ref_prod</code> de la fila en la que se ejecuta.</p>
+<div class="admonition warning">
+<p class="admonition-title">Atención</p>
+<p>Los campos de la consulta principal pueden ser usados en la subconsulta, pero nunca al revés.</p>
+</div>
+<p>Es decir, en este caso se puede usar la tabla <code>producto</code> en la subconsulta, pero no se puede usar la tabla <code>detalle_pedido</code> en la consulta principal.</p>
+<p><strong>Como tenemos campos con el mismo nombre</strong> (la referencia del producto en las dos tablas), <strong>estos campos necesitan el prefijo de la tabla</strong> a la que pertenecen para evitar ambigüedades. Al ser dos tablas distintas, sigue siendo opcional, aunque muy recomendable, el uso de alias para las tablas.</p>
+<div class="admonition warning">
+<p class="admonition-title">Atención</p>
+<p>En consultas correlacionadas el uso de alias es imprescindible si se incluye la misma tabla en la consulta principal y en la subconsulta.</p>
+</div>
+<p>El proceso que sigue el SGBD para resolver esta consulta es el siguiente:</p>
+<ol>
+<li>Resuelve el <code>FROM</code>, obteniendo la tabla <code>producto</code> para la consulta principal.</li>
+<li><em>Selecciona la primera fila</em> de la tabla <code>producto</code> (<em>AFK11</em>).</li>
+<li><em>Resuelve la proyección</em>, mostrando referencia y nombre del producto. Entonces <em>llegamos a la subconsulta correlacionada</em>.</li>
+<li><em>Resuelve la subconsulta</em> obteniendo el <code>num_ventas</code> del producto concreto para mostrar en la proyección.<ol>
+<li><em>Resuelve el <code>FROM</code></em>, obteniendo la tabla <code>detalle_pedido</code> para la subconsulta.</li>
+<li><em>Resuelve el <code>WHERE</code></em>, quedándose solo con las filas con la <code>ref_prod</code> igual a la de la consulta principal (<code>AFK11</code>).</li>
+<li><em>Resuelve la proyección</em>, sumando las cantidades.</li>
+</ol>
+</li>
+<li><em>Repite los pasos 2-4 para cada fila</em> de la tabla <code>producto</code> (<code>P.ref_prod</code> cambia, luego la subconsulta devuelve otro valor).</li>
+</ol>
+<p>En estos casos la eficiencia de la consulta es mucho menor que en las subconsultas no correlacionadas, puesto que la subconsulta se ejecuta una vez por cada fila de la consulta principal, lo que puede resultar muy costoso si la tabla es grande. En este caso no hay problema, puesto que la tabla <code>producto</code> es pequeña, pero en tablas grandes se debe tener en cuenta. Por ejemplo, si la tabla del <code>FROM</code> tuviese 1000 filas, la subconsulta se ejecutaría 1000 veces.</p>
+<p>En ocasiones se puede mejorar la eficiencia sustituyendo subconsultas correlacionadas por <code>JOIN</code>s, agrupamientos o tablas derivadas, que se introducen más adelante en esta unidad.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Muchas de las consultas que incluyen subconsultas pueden reformularse usando únicamente <code>JOIN</code>s, aumentando su eficiencia. Muchas veces se usan subconsultas por desconocimiento de los <code>JOIN</code>s, comodidad o por costumbre, pero en realidad éstos suelen ser más eficientes y claros.</p>
+<p>De todos modos, los SGBD actuales suelen optimizar las consultas y pueden reescribirlas internamente para que sean más eficientes.</p>
+</div>
+<p>Aquí tienes más información, aunque es mejor consultarla tras haber comprendido mejor las distintas subconsultas:</p>
+<p><a href="https://styde.net/uso-de-joins-versus-subconsultas-en-bases-de-datos-mysql/">https://styde.net/uso-de-joins-versus-subconsultas-en-bases-de-datos-mysql/</a></p>
+<p>Como ejemplo, la consulta anterior se ha usado para mostrar una consulta correlacionada de estructura simple, pero es completamente innecesaria. Se puede reformular usando un <code>JOIN</code> y un agrupamiento:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><span class="k">SELECT</span><span class="w"> </span><span class="n">P</span><span class="p">.</span><span class="n">ref_prod</span><span class="p">,</span><span class="w"> </span><span class="n">P</span><span class="p">.</span><span class="n">nombre_prod</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">num_ventas</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">producto</span><span class="w"> </span><span class="n">P</span>
+</span><span id="__span-3-2"><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">P</span><span class="p">.</span><span class="n">ref_prod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">D</span><span class="p">.</span><span class="n">ref_prod</span>
+</span><span id="__span-3-3"><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">P</span><span class="p">.</span><span class="n">ref_prod</span>
+</span><span id="__span-3-4"><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">P</span><span class="p">.</span><span class="n">ref_prod</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Esta consulta es bastante más eficiente que la anterior, puesto que los <code>JOIN</code>s son mucho más rápidos que las consultas correlacionadas y el agrupamiento solo se realiza una vez. Además, es más clara y fácil de entender.</p>
+<p>Se usa <code>LEFT JOIN</code> para obtener la misma respuesta, puesto que si se usa <code>INNER JOIN</code> no se mostraría el producto <code>PT50</code>, que no tiene pedidos y se elimina en el <code>INNER</code> al no cumplir la condición del <code>ON</code>; en cambio <code>LEFT JOIN</code> devuelve todos los productos.</p>
+<h2 id="152-en-el-filtrado-wherehaving">15.2. En el filtrado (WHERE/HAVING)</h2>
+<p>Las subconsultas en el filtrado se suelen emplear cuando los datos de la condición que estamos estableciendo no los tenemos a priori y es necesario obtenerlos de la base de datos a través de una subconsulta.</p>
+<p>Las subconsultas en el filtrado pueden devolver varias columnas y filas, pero lo habitual es que devuelvan una sola columna y valor. En los siguientes apartados se introducirán los operadores que permiten filtrar con subconsultas que devuelvan varias filas.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p><strong>Las subconsultas en filtros con operadores relacionales (<code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> y <code>&gt;=</code>) deben devolver un solo valor (fila).</strong></p>
+</div>
+<h3 id="ejemplo-1">Ejemplo 1</h3>
+<p>Supongamos que queremos mostrar todos los productos cuyo precio es mayor de 15 euros: la condición sería <code>precio &gt; 15</code>. Sin embargo, si queremos <strong>mostrar todos los artículos cuyo precio es mayor que la media de los precios de los artículos</strong> la cosa cambia, ya que no tenemos ese dato en ninguna tabla. Hay que calcularlo y, para eso, emplearemos una subconsulta. La condición sería:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><span class="n">precio</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">Precio</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">producto</span><span class="p">)</span>
+</span></code></pre></div>
+<p>La consulta completa, que muestra el <code>nombre_prod</code> y <code>precio</code> de los productos con precio por encima de la media ordenados por <code>nombre_prod</code>, sería:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-5-1">mysql&gt; SELECT P1.nombre_prod, P1.precio FROM producto P1
+</span><span id="__span-5-2">    -&gt; WHERE P1.precio &gt; (SELECT AVG(P2.precio) FROM producto P2)
+</span><span id="__span-5-3">    -&gt; ORDER BY P1.nombre_prod;
+</span><span id="__span-5-4">+-------------------+--------+
+</span><span id="__span-5-5">| nombre_prod       | precio |
+</span><span id="__span-5-6">+-------------------+--------+
+</span><span id="__span-5-7">| AVION FK20        |  31.75 |
+</span><span id="__span-5-8">| BOLA BOOM         |  22.20 |
+</span><span id="__span-5-9">| PATINETE 3 RUEDAS |  22.50 |
+</span><span id="__span-5-10">| PETER PAN         |  25.00 |
+</span><span id="__span-5-11">+-------------------+--------+
+</span><span id="__span-5-12">4 rows in set (0,01 sec)
+</span></code></pre></div>
+<p>Recuerda que la subconsulta va entre paréntesis y solo puede devolver un valor (fila).</p>
+<h3 id="ejemplo-2">Ejemplo 2</h3>
+<p>Supongamos que queremos mostrar la referencia y cantidad de ventas de los artículos que han vendido más unidades que el producto <code>PM30</code>. Primero necesitamos una subconsulta para obtener las unidades vendidas de <code>PM30</code> y después filtrar los productos que han vendido más que esa cantidad.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">ref_prod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'PM30'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Pero en este caso el resultado de la subconsulta debe compararse con el total de unidades vendidas de cada producto, por tanto, debe estar en el <code>HAVING</code>, no en el <code>WHERE</code>. La consulta completa sería:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-7-1">mysql&gt; SELECT D1.ref_prod, SUM(D1.cantidad) AS num_ventas FROM detalle_pedido D1
+</span><span id="__span-7-2">    -&gt; GROUP BY D1.ref_prod
+</span><span id="__span-7-3">    -&gt; HAVING SUM(D1.cantidad) &gt; (SELECT SUM(D2.cantidad) FROM detalle_pedido D2
+</span><span id="__span-7-4">    -&gt;                            WHERE D2.ref_prod = 'PM30');
+</span><span id="__span-7-5">+----------+------------+
+</span><span id="__span-7-6">| ref_prod | num_ventas |
+</span><span id="__span-7-7">+----------+------------+
+</span><span id="__span-7-8">| AFK11    |         42 |
+</span><span id="__span-7-9">| P3R20    |         43 |
+</span><span id="__span-7-10">+----------+------------+
+</span><span id="__span-7-11">2 rows in set (0,00 sec)
+</span></code></pre></div>
+<p>Recuerda que este tipo de subconsultas no correlacionadas se ejecutan una única vez para toda la consulta y no afectan mucho a la eficiencia de la misma.</p>
+<h3 id="1521-operadores-para-varias-filas">15.2.1. Operadores para varias filas</h3>
+<p>En el filtrado de las consultas se pueden usar subconsultas que devuelvan varias filas, pero para ello se deben usar operadores especiales que permitan comparar un valor con varios valores a la vez.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Generalmente, en subconsultas que devuelven varias filas es muy importante que éstas <strong>no se repitan</strong>, puesto que solo ralentizan la comparación. Por ello, <strong>se añade <code>DISTINCT</code> cuando puede haber repeticiones</strong>.</p>
+</div>
+<h4 id="not-in">[NOT] IN</h4>
+<p>Comprueba si un valor está o no en un conjunto. Este conjunto puede obtenerse de una subconsulta que devuelva varias filas.</p>
+<p>Por ejemplo, si queremos mostrar los productos que no se han vendido nunca, podemos usar la siguiente consulta:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-8-1">mysql&gt; SELECT ref_prod, nombre_prod FROM producto
+</span><span id="__span-8-2">    -&gt; WHERE ref_prod NOT IN (SELECT DISTINCT ref_prod FROM detalle_pedido);
+</span><span id="__span-8-3">+----------+-------------+
+</span><span id="__span-8-4">| ref_prod | nombre_prod |
+</span><span id="__span-8-5">+----------+-------------+
+</span><span id="__span-8-6">| PT50     | PETER PAN   |
+</span><span id="__span-8-7">+----------+-------------+
+</span><span id="__span-8-8">1 row in set (0,00 sec)
+</span></code></pre></div>
+<p>La subconsulta devuelve el conjunto de referencias de productos que se han vendido alguna vez, y la consulta principal muestra los productos cuya referencia no está (<code>NOT IN</code>) en ese conjunto.</p>
+<div class="admonition warning">
+<p class="admonition-title">Atención</p>
+<p><strong><code>[NOT] IN</code> no puede comparar con valores <code>NULL</code></strong>, por tanto estos valores nunca superan el filtro y conviene eliminarlos antes de la comparación. Además, si el conjunto está vacío ningún valor superará el filtro.</p>
+</div>
+<h4 id="all">ALL</h4>
+<p>Cambia los operadores relacionales (<code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> y <code>&gt;=</code>) para que funcionen con los valores de un conjunto y <strong>devuelve <code>TRUE</code> si la comparación es cierta para todos los valores del conjunto</strong>.</p>
+<p>Por ejemplo, para buscar el producto más caro de la tienda se puede usar la siguiente consulta:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-9-1">mysql&gt; SELECT P1.nombre_prod, P1.precio FROM producto P1
+</span><span id="__span-9-2">    -&gt; WHERE P1.precio &gt;= ALL (SELECT P2.precio FROM producto P2);
+</span><span id="__span-9-3">+-------------+--------+
+</span><span id="__span-9-4">| nombre_prod | precio |
+</span><span id="__span-9-5">+-------------+--------+
+</span><span id="__span-9-6">| AVION FK20  |  31.75 |
+</span><span id="__span-9-7">+-------------+--------+
+</span><span id="__span-9-8">1 row in set (0,01 sec)
+</span></code></pre></div>
+<p>Esta consulta compara cada precio con todos los de la tabla <code>producto</code> y devuelve solo los productos cuyo precio es "mayor o igual que todos los demás", lo que obviamente solo puede ser el producto o los productos más caros. Una forma equivalente de resolver esta consulta sin operador <code>ALL</code> sería:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><span class="k">SELECT</span><span class="w"> </span><span class="n">P1</span><span class="p">.</span><span class="n">nombre_prod</span><span class="p">,</span><span class="w"> </span><span class="n">P1</span><span class="p">.</span><span class="n">precio</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">producto</span><span class="w"> </span><span class="n">P1</span>
+</span><span id="__span-10-2"><span class="k">WHERE</span><span class="w"> </span><span class="n">P1</span><span class="p">.</span><span class="n">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">P2</span><span class="p">.</span><span class="n">precio</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">producto</span><span class="w"> </span><span class="n">P2</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Esta segunda opción es más eficiente, puesto que no necesita comparar cada precio con todos los demás sino solo con uno. Pero lo cierto es que hoy en día la mayoría de SGBD analizan y optimizan las consultas, por lo que cambiarán internamente la consulta con el <code>ALL</code> y la eficiencia de ambas consultas será similar. De todos modos conviene diseñar las consultas de modo eficiente y no depender de la optimización del SGBD.</p>
+<p>Es común usar el operador <code>ALL</code> con <code>&lt;&gt;</code> (sería el equivalente a <code>NOT IN</code>) o con operadores relacionales para mostrar los valores que superan o no superan a todos los valores del conjunto. Mucho menos habitual es usarlo con <code>=</code>, puesto que si se tiene un conjunto de valores distintos es imposible que un solo valor sea igual a todos.</p>
+<div class="admonition warning">
+<p class="admonition-title">Atención</p>
+<p>Mucho cuidado con estos 2 comportamientos:</p>
+<ul>
+<li><strong>Si el conjunto está vacío</strong> la comparación siempre será cierta y <strong>todos los valores superarán el filtro</strong>.</li>
+<li><strong>Si uno de los valores del conjunto es <code>NULL</code></strong>, en cambio, la comparación siempre será falsa y <strong>la consulta no devuelve nada</strong>.</li>
+</ul>
+</div>
+<p>El siguiente ejemplo muestra estos comportamientos:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-11-1">mysql&gt; -- Insertamos un producto con precio NULL
+</span><span id="__span-11-2">mysql&gt; INSERT INTO producto VALUES ('1','Borrar',NULL);
+</span><span id="__span-11-3">
+</span><span id="__span-11-4">mysql&gt; -- Comprobamos que ahora la consulta no devuelve nada
+</span><span id="__span-11-5">mysql&gt; SELECT P1.nombre_prod, P1.precio FROM producto P1
+</span><span id="__span-11-6">    -&gt; WHERE P1.precio &gt;= ALL (SELECT P2.precio FROM producto P2);
+</span><span id="__span-11-7">Empty set (0,00 sec)
+</span><span id="__span-11-8">
+</span><span id="__span-11-9">mysql&gt; -- La opción sin ALL sigue funcionando sin problemas
+</span><span id="__span-11-10">mysql&gt; SELECT P1.nombre_prod, P1.precio FROM producto P1
+</span><span id="__span-11-11">    -&gt; WHERE P1.precio = (SELECT MAX(P2.precio) FROM producto P2);
+</span><span id="__span-11-12">+-------------+--------+
+</span><span id="__span-11-13">| nombre_prod | precio |
+</span><span id="__span-11-14">+-------------+--------+
+</span><span id="__span-11-15">| AVION FK20  |  31.75 |
+</span><span id="__span-11-16">+-------------+--------+
+</span><span id="__span-11-17">1 row in set (0,00 sec)
+</span><span id="__span-11-18">
+</span><span id="__span-11-19">mysql&gt; /* Probamos ahora que si la subconsulta no devuelve nada todos los productos pasan
+</span><span id="__span-11-20">mysql&gt;    el filtro y la consulta es incorrecta. Para ello simplemente ponemos un WHERE FALSE
+</span><span id="__span-11-21">mysql&gt;    en la subconsulta, lo que implica que el filtro nunca se cumple y no devuelve nada. */
+</span><span id="__span-11-22">mysql&gt; SELECT P1.nombre_prod, P1.precio FROM producto P1
+</span><span id="__span-11-23">    -&gt; WHERE P1.precio &gt;= ALL (SELECT P2.precio FROM producto P2 WHERE FALSE);
+</span><span id="__span-11-24">+---------------------+--------+
+</span><span id="__span-11-25">| nombre_prod         | precio |
+</span><span id="__span-11-26">+---------------------+--------+
+</span><span id="__span-11-27">| Borrar              |   NULL |
+</span><span id="__span-11-28">| AVION FK20          |  31.75 |
+</span><span id="__span-11-29">| BOLA BOOM           |  22.20 |
+</span><span id="__span-11-30">| HOOP MUSICAL        |  12.80 |
+</span><span id="__span-11-31">| NAIPES PETER PARKER |   3.00 |
+</span><span id="__span-11-32">| PATINETE 3 RUEDAS   |  22.50 |
+</span><span id="__span-11-33">| PELUCHE MAYA        |  15.00 |
+</span><span id="__span-11-34">| PETER PAN           |  25.00 |
+</span><span id="__span-11-35">+---------------------+--------+
+</span><span id="__span-11-36">8 rows in set (0,00 sec)
+</span><span id="__span-11-37">
+</span><span id="__span-11-38">mysql&gt; -- Borramos el producto con precio NULL
+</span><span id="__span-11-39">mysql&gt; DELETE FROM producto WHERE ref_prod = '1';
+</span></code></pre></div>
+<h4 id="anysome">ANY/SOME</h4>
+<p><code>ANY</code> o <code>SOME</code> (son equivalentes) cambian los operadores relacionales (<code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> y <code>&gt;=</code>) para que funcionen con los valores de un conjunto y <strong>devuelve <code>TRUE</code> si la comparación es cierta para al menos uno de los valores del conjunto</strong>.</p>
+<p>Por ejemplo, vamos a buscar los productos de los que se han hecho pedidos de la misma cantidad que alguno de los productos del pedido 1 (básicamente, que se hayan pedido 10 o 12 unidades, si se observa la tabla <code>detalle_pedido</code>). Obviamente debemos descartar los productos del mismo pedido 1. La consulta sería:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-12-1">mysql&gt; SELECT D1.* FROM detalle_pedido D1
+</span><span id="__span-12-2">    -&gt; WHERE D1.num_ped &lt;&gt; 1 AND D1.cantidad = ANY (SELECT D2.cantidad
+</span><span id="__span-12-3">    -&gt;                                              FROM detalle_pedido D2
+</span><span id="__span-12-4">    -&gt;                                              WHERE D2.num_ped = 1);
+</span><span id="__span-12-5">+---------+----------+----------+
+</span><span id="__span-12-6">| num_ped | ref_prod | cantidad |
+</span><span id="__span-12-7">+---------+----------+----------+
+</span><span id="__span-12-8">|       3 | HM12     |       10 |
+</span><span id="__span-12-9">|       3 | P3R20    |       10 |
+</span><span id="__span-12-10">|       4 | BB75     |       12 |
+</span><span id="__span-12-11">+---------+----------+----------+
+</span><span id="__span-12-12">3 rows in set (0,00 sec)
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Atención</p>
+<p><strong>A diferencia de <code>ALL</code>, si el conjunto está vacío la comparación siempre será falsa</strong> y ningún valor superará el filtro. Los valores <code>NULL</code> dentro del conjunto en este caso no afectan a la comparación: si algún otro valor cumple con la comparación el elemento pasará el filtro correctamente, aunque conviene eliminarlos para aligerar la consulta.</p>
+</div>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-13-1">mysql&gt; -- No aparecen resultados inesperados si la subconsulta está vacía.
+</span><span id="__span-13-2">mysql&gt; SELECT D1.* FROM detalle_pedido D1
+</span><span id="__span-13-3">    -&gt; WHERE D1.cantidad = ANY (SELECT D2.cantidad FROM detalle_pedido D2
+</span><span id="__span-13-4">    -&gt;                          WHERE FALSE);
+</span><span id="__span-13-5">Empty set (0,00 sec)
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Tanto <code>ALL</code> como <code>ANY/SOME</code> son operadores muy potentes que permiten realizar comparaciones con conjuntos de valores, pero su uso es poco común en el entorno productivo, ya que se suelen usar alternativas que permiten consultas similares, como <code>IN</code> o <code>EXISTS</code>, que veremos a continuación.</p>
+</div>
+<h4 id="not-exists">[NOT] EXISTS</h4>
+<p>Comprueba si existe o no al menos una fila en el resultado de una subconsulta. <strong>Si la subconsulta devuelve alguna fila, <code>EXISTS</code> devuelve <code>TRUE</code></strong>, en caso contrario devuelve <code>FALSE</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p><strong><code>[NOT] EXISTS</code> se usa como filtro sin comparación con una <code>expr_col</code></strong>, directamente <code>[NOT] EXISTS (subconsulta)</code>. Además, <strong>este operador se usa con subconsultas correlacionadas</strong>.</p>
+</div>
+<p>La explicación es bastante simple: el hecho de que la subconsulta esté vacía o devuelva valores no se puede comparar con otros valores, y por otro lado, si la consulta no es correlacionada entonces todas las filas de la consulta principal pasan el filtro o no lo pasa ninguna, sin depender en absoluto de ellas, solo de la subconsulta, que es independiente. Un filtro así no suele ser útil; su utilidad es ver para cada fila si una consulta correlacionada con los valores de la misma devuelve valores o no.</p>
+<p>Volviendo al ejemplo usado con el <code>[NOT] IN</code>, si queremos mostrar los productos que no se han vendido nunca, podemos usar la siguiente alternativa:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-14-1">mysql&gt; SELECT ref_prod, nombre_prod FROM producto P1
+</span><span id="__span-14-2">mysql&gt; WHERE NOT EXISTS (SELECT 1 FROM detalle_pedido D1
+</span><span id="__span-14-3">mysql&gt;                   WHERE D1.ref_prod = P1.ref_prod);
+</span><span id="__span-14-4">+----------+-------------+
+</span><span id="__span-14-5">| ref_prod | nombre_prod |
+</span><span id="__span-14-6">+----------+-------------+
+</span><span id="__span-14-7">| PT50     | PETER PAN   |
+</span><span id="__span-14-8">+----------+-------------+
+</span><span id="__span-14-9">1 row in set (0,00 sec)
+</span></code></pre></div>
+<p>En este caso la subconsulta devuelve <code>1</code> si hay algún pedido del producto en la fila de la consulta principal, o nada si no lo hay. Por tanto, la consulta principal muestra los productos que "no devuelven nada" en la subconsulta (<code>NOT EXISTS</code>), es decir, los que no se han vendido nunca.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Usar <code>1</code> como proyección, que resultaría absurdo en otras consultas, es una convención para indicar que no nos importa el valor que devuelve la subconsulta, solo si devuelve algo o no.</p>
+<p>En realidad se podría usar cualquier columna o incluso <code>*</code>, pero puesto que no se van a usar esos campos la consulta sería un poco menos eficiente. La realidad es que los SGBD normalmente optimizan estas consultas y no importa qué proyección se use, pero es una buena práctica usar <code>1</code>.</p>
+</div>
+<h2 id="153-en-el-from-tablas-derivadas">15.3. En el FROM. Tablas derivadas</h2>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Las <strong>tablas derivadas</strong> son tablas temporales que se crean a partir de una subconsulta en el <code>FROM</code> y que se pueden usar como si fueran una tabla normal en la consulta principal o en otras subconsultas.</p>
+</div>
+<p>Es decir, realizaremos una consulta sobre el resultado de una subconsulta o podremos usar éste en combinación (<code>JOIN</code>) con otras tablas. Las tablas derivadas pueden contener uno o varios campos y una o varias filas, que se pueden combinar con otras tablas con cualquier tipo de <code>JOIN</code> para formar la tabla más adecuada para la consulta sin perder eficiencia con subconsultas correlacionadas.</p>
+<p>Esto es especialmente útil cuando se necesita filtrar elementos usando subconsultas con funciones agregadas sobre agrupamientos (<code>GROUP BY</code>), encadenar funciones agregadas o combinar los resultados de varias subconsultas.</p>
+<p>Se debe tener en cuenta que las tablas derivadas no se almacenan en la base de datos, sino que se crean en memoria al ejecutar la consulta y se eliminan una vez se ha terminado de ejecutar. Por tanto, no se pueden usar en otras consultas o subconsultas que no sean las que la han creado.</p>
+<div class="admonition warning">
+<p class="admonition-title">Atención</p>
+<p><strong>Se debe añadir siempre un alias a una tabla derivada</strong> después del paréntesis de cierre.</p>
+</div>
+<p>Por otro lado, puesto que los campos de la tabla derivada muy probablemente contengan operaciones o funciones agregadas, es altamente recomendable añadir alias a los campos para acceder a ellos desde la consulta principal. Este es uno de los pocos casos en los que los alias de columna están disponibles, puesto que la subconsulta con los alias no es más que otra tabla y los alias se convierten en los nombres de las columnas de la tabla derivada.</p>
+<h3 id="ejemplo-1_1">Ejemplo 1</h3>
+<p>Supongamos que queremos mostrar el producto más vendido y la cantidad de unidades vendidas de ese producto. Es similar a buscar el producto más caro (el ejemplo del operador <code>ALL</code>), solo que ahora no disponemos de la lista de productos con sus unidades vendidas, sino que debemos calcularla. Para ello, necesitamos una subconsulta que sume las unidades vendidas de cada producto. Por simplicidad, nos centramos en mostrar solo la cantidad máxima y ya añadiremos la referencia del producto.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-15-1"><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D1</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ud</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="n">D1</span>
+</span><span id="__span-15-2"><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">D1</span><span class="p">.</span><span class="n">ref_prod</span><span class="p">;</span>
+</span></code></pre></div>
+<p><strong>A)</strong> Sobre esta tabla derivada, que está agrupada, podemos aplicar la función <code>MAX</code> para obtener el máximo de unidades vendidas. La consulta sería:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-16-1">mysql&gt; SELECT MAX(PV.suma) AS max_vendido
+</span><span id="__span-16-2">mysql&gt; FROM (SELECT SUM(D1.cantidad) AS suma FROM detalle_pedido D1
+</span><span id="__span-16-3">mysql&gt;       GROUP BY D1.ref_prod) PV;
+</span><span id="__span-16-4">+-------------+
+</span><span id="__span-16-5">| max_vendido |
+</span><span id="__span-16-6">+-------------+
+</span><span id="__span-16-7">|          43 |
+</span><span id="__span-16-8">+-------------+
+</span><span id="__span-16-9">1 row in set (0,00 sec)
+</span></code></pre></div>
+<p>Se puede observar que se ha añadido un alias <code>PV</code> a la tabla derivada (productos vendidos); esto es estrictamente necesario o se devolverá un error, aunque se podría no usar este prefijo al llamar al campo <code>suma</code>, puesto que no hay conflicto.</p>
+<p>Con esto se puede comprender el funcionamiento de las tablas derivadas. La subconsulta se ha convertido en una tabla temporal usada en la consulta principal para calcular el máximo de esta tabla derivada.</p>
+<p>El ejemplo ya estaría completo en cuanto a tablas derivadas se refiere. Pero ahora se procede a estudiar otras alternativas para comprender mejor las diferencias entre las distintas opciones en el uso de subconsultas y las ventajas y desventajas de cada una.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Conviene tener presente que en la práctica la eficiencia de las consultas depende mucho del SGBD que se use y de la optimización que haga de las consultas. En los SGBD actuales la consulta real ejecutada pocas veces se corresponde a la que se escribe.</p>
+</div>
+<p><strong>B)</strong> Se puede llegar a este mismo resultado mediante <code>&gt;= ALL</code> y sin usar tablas derivadas, pero es menos eficiente puesto que necesita comparar con una lista de valores y además ejecuta la agrupación y calcula la suma de cantidades tanto para la consulta principal como para la subconsulta. Por tanto, 2 veces en lugar de una.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-17-1"><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D1</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">max_vendido</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="n">D1</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">D1</span><span class="p">.</span><span class="n">ref_prod</span>
+</span><span id="__span-17-2"><span class="k">HAVING</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D1</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D2</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="n">D2</span>
+</span><span id="__span-17-3"><span class="w">                                </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">D2</span><span class="p">.</span><span class="n">ref_prod</span><span class="p">);</span>
+</span></code></pre></div>
+<p><strong>C)</strong> Se puede sortear el <code>&gt;= ALL</code> usando <code>MAX</code> en el <code>HAVING</code>, pero puesto que ese máximo se tiene que calcular sobre la suma de cantidades, esta vez estamos usando una tabla derivada dentro de la subconsulta. Esto es porque ahora necesitamos calcular la función agregada <code>MAX</code> sobre una subconsulta que contenga la función agregada <code>SUM</code>. Por tanto, este ejemplo contiene 2 subconsultas anidadas.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-18-1"><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D1</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">max_vendido</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="n">D1</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">D1</span><span class="p">.</span><span class="n">ref_prod</span>
+</span><span id="__span-18-2"><span class="k">HAVING</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D1</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">suma</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D2</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">suma</span>
+</span><span id="__span-18-3"><span class="w">                                                  </span><span class="k">FROM</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="n">D2</span>
+</span><span id="__span-18-4"><span class="w">                                                  </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">D2</span><span class="p">.</span><span class="n">ref_prod</span><span class="p">)</span><span class="w"> </span><span class="n">PV</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Se puede observar además que esta opción en realidad usa como condición del <code>HAVING</code> la consulta entera que se muestra como primera opción (A) para resolver el caso, por lo que obviamente es menos eficiente, pero de una eficiencia superior a B en la teoría. Aunque necesita ejecutar el proceso de agrupamiento y suma 2 veces y calcular el máximo, no compara con un listado de valores. En realidad, la opción B y esta tienen una eficiencia muy similar, pues en la optimización de B los SGBD suelen sustituir el <code>&gt;= ALL</code> y se ejecuta de forma muy similar a esta.</p>
+<p>Pero esta no es la consulta que se ha pedido realmente, puesto que se pide el producto más vendido, no solo la cantidad de unidades vendidas. Vamos a ver ahora en cada caso cómo añadir este dato a la consulta.</p>
+<p>Añadir este detalle es trivial con las soluciones B y C: solo es necesario añadir <code>D1.ref_prod</code> a la proyección, dado que está en el <code>GROUP BY</code> y no hay problema con ello.</p>
+<p>Esta es la gran ventaja de estos tipos de estructura en la consulta: a costa de una posible pérdida de eficiencia, las variaciones y ampliaciones de la consulta son más sencillas y basta con modificar la consulta principal; probablemente no necesiten modificaciones en las subconsultas ni en la estructura de la consulta.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-19-1"><span class="c1">-- Opción B incluyendo ref_prod.</span>
+</span><span id="__span-19-2"><span class="k">SELECT</span><span class="w"> </span><span class="n">D1</span><span class="p">.</span><span class="n">ref_prod</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D1</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">max_vendido</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="n">D1</span>
+</span><span id="__span-19-3"><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">D1</span><span class="p">.</span><span class="n">ref_prod</span>
+</span><span id="__span-19-4"><span class="k">HAVING</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D1</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">suma</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">D2</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">suma</span>
+</span><span id="__span-19-5"><span class="w">                                                  </span><span class="k">FROM</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="n">D2</span>
+</span><span id="__span-19-6"><span class="w">                                                  </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">D2</span><span class="p">.</span><span class="n">ref_prod</span><span class="p">)</span><span class="w"> </span><span class="n">PV</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Sin embargo, con la tabla derivada en la consulta principal (A) estas adaptaciones requieren más cambios y pueden resultar menos obvias. En este caso el <code>MAX</code> en la proyección de la consulta principal agrupa las filas y hace inviable mostrar los otros datos, por lo que hay que moverlo de allí. Usar subconsultas en el filtrado para calcular el máximo, por otro lado, nos llevaría a las soluciones B y C. Por tanto, la opción que queda es incluir el cálculo del máximo en la propia tabla derivada.</p>
+<p>Dependiendo de los casos puede que se necesiten 2 o más tablas derivadas para mostrar toda la información, o que baste con una, combinada con <code>JOIN</code>s a tablas de la base de datos. En este caso se puede usar directamente una tabla derivada que calcule el máximo de unidades vendidas; es decir, la consulta A por completo se convierte ahora en la tabla derivada, con un solo valor que contiene el máximo de unidades vendidas.</p>
+<p>Añadimos con un <code>CROSS JOIN</code> esta tabla derivada a la consulta principal, que será muy parecida a la usada en C, pero moviendo la subconsulta del <code>HAVING</code> a una tabla derivada. Con el <code>CROSS JOIN</code> unimos el valor <code>maximo</code> (se puede poner como alias) a cada fila de la consulta principal y solo se necesita comparar la suma de cantidades con ese máximo anexado a cada fila, en vez de con una subconsulta. La consulta quedaría así:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-20-1">mysql&gt; SELECT D1.ref_prod, SUM(D1.cantidad) AS max_vendido FROM detalle_pedido D1
+</span><span id="__span-20-2">mysql&gt; CROSS JOIN (SELECT MAX(PV.suma) AS maximo FROM (SELECT SUM(D2.cantidad) AS suma
+</span><span id="__span-20-3">mysql&gt;                                                 FROM detalle_pedido D2
+</span><span id="__span-20-4">mysql&gt;                                                 GROUP BY D2.ref_prod) PV) MX
+</span><span id="__span-20-5">mysql&gt; GROUP BY D1.ref_prod, MX.maximo
+</span><span id="__span-20-6">mysql&gt; HAVING SUM(D1.cantidad) = MX.maximo;
+</span><span id="__span-20-7">+----------+-------------+
+</span><span id="__span-20-8">| ref_prod | max_vendido |
+</span><span id="__span-20-9">+----------+-------------+
+</span><span id="__span-20-10">| P3R20    |          43 |
+</span><span id="__span-20-11">+----------+-------------+
+</span><span id="__span-20-12">1 row in set (0,00 sec)
+</span></code></pre></div>
+<p>En este caso la eficiencia deja de ser superior en general y no cambia tanto respecto a B o C con <code>ref_prod</code> añadido, puesto que en todos los casos necesita hacer la agrupación 2 veces y comparar los valores. De hecho, la estructura de las consultas es similar, solo que esta calcula el máximo en una tabla derivada y las otras en el filtro.</p>
+<p>Pero de nuevo, dependiendo del SGBD y la forma que tenga de optimizar las consultas, la eficiencia puede variar, incluso ser menor que en las anteriores. Lo cierto es que en MySQL la eficiencia de esta consulta sí es netamente superior a las otras, porque con la optimización detecta que la tabla derivada solo se usa para la condición del <code>HAVING</code> y que ese máximo se puede calcular desde la consulta principal. Tras optimizar, no hace el <code>JOIN</code> ni la tabla derivada, simplemente calcula el número y lo usa en el <code>HAVING</code>, ahorrándose hacer la subconsulta.</p>
+<p>Curiosamente, con las estructuras B y C MySQL no es capaz de detectar que podría hacer lo mismo, ya que la subconsulta no la analiza hasta que ha resuelto el <code>FROM</code>, y por tanto sí que hace la subconsulta completa para calcular el máximo.</p>
+<h3 id="ejemplo-2_1">Ejemplo 2</h3>
+<p>Supongamos ahora que queremos mostrar los artículos cuyo precio es mayor que la media de los precios de los artículos. Este ejemplo ya se ha visto en las consultas en el filtrado, pero ahora se adapta para usar una tabla derivada.</p>
+<p>La consulta sería:</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-21-1">mysql&gt; SELECT P1.nombre_prod, P1.precio FROM producto P1
+</span><span id="__span-21-2">mysql&gt; CROSS JOIN (SELECT AVG(P2.precio) AS media FROM producto P2) M
+</span><span id="__span-21-3">mysql&gt; WHERE P1.precio &gt; M.media;
+</span><span id="__span-21-4">+-------------------+--------+
+</span><span id="__span-21-5">| nombre_prod       | precio |
+</span><span id="__span-21-6">+-------------------+--------+
+</span><span id="__span-21-7">| AVION FK20        |  31.75 |
+</span><span id="__span-21-8">| BOLA BOOM         |  22.20 |
+</span><span id="__span-21-9">| PATINETE 3 RUEDAS |  22.50 |
+</span><span id="__span-21-10">| PETER PAN         |  25.00 |
+</span><span id="__span-21-11">+-------------------+--------+
+</span><span id="__span-21-12">4 rows in set (0,00 sec)
+</span></code></pre></div>
+<p>Unimos el dato de la media (tabla derivada) a cada fila de la consulta principal con un <code>CROSS JOIN</code> y solo necesitamos comparar el precio con la media anexada.</p>
+<h3 id="ejemplo-3">Ejemplo 3</h3>
+<p>Por último, se analiza un ejemplo en el que una tabla derivada puede sustituir a una subconsulta correlacionada. Supongamos que se quieren obtener los productos de los que se ha pedido una cantidad superior a la media de las cantidades pedidas en ese mismo pedido.</p>
+<p>Primero se muestra con la subconsulta correlacionada. Se usa una subconsulta que agrupa las medias de las cantidades por pedido, pero filtra el pedido para solo considerar cada vez el pedido de la fila de la consulta principal. Esa media se compara con la cantidad del producto para ver si es superior o no.</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-22-1">mysql&gt; SELECT D1.ref_prod, D1.num_ped, D1.cantidad FROM detalle_pedido D1
+</span><span id="__span-22-2">mysql&gt; WHERE D1.cantidad &gt; (SELECT AVG(D2.cantidad) FROM detalle_pedido D2
+</span><span id="__span-22-3">mysql&gt;                      WHERE D2.num_ped = D1.num_ped GROUP BY D2.num_ped);
+</span><span id="__span-22-4">+----------+---------+----------+
+</span><span id="__span-22-5">| ref_prod | num_ped | cantidad |
+</span><span id="__span-22-6">+----------+---------+----------+
+</span><span id="__span-22-7">| AFK11    |       1 |       12 |
+</span><span id="__span-22-8">| PM30     |       3 |       20 |
+</span><span id="__span-22-9">| AFK11    |       4 |       30 |
+</span><span id="__span-22-10">| P3R20    |       5 |       18 |
+</span><span id="__span-22-11">+----------+---------+----------+
+</span><span id="__span-22-12">4 rows in set (0,00 sec)
+</span></code></pre></div>
+<p>La versión con tablas derivadas usa una tabla donde se calculan las medias de todos los pedidos y se une la media del pedido correspondiente a cada fila de la tabla <code>detalle_pedido</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-23-1"><span class="k">SELECT</span><span class="w"> </span><span class="n">D1</span><span class="p">.</span><span class="n">ref_prod</span><span class="p">,</span><span class="w"> </span><span class="n">D1</span><span class="p">.</span><span class="n">num_ped</span><span class="p">,</span><span class="w"> </span><span class="n">D1</span><span class="p">.</span><span class="n">cantidad</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="n">D1</span>
+</span><span id="__span-23-2"><span class="k">INNER</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">D2</span><span class="p">.</span><span class="n">num_ped</span><span class="p">,</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">D2</span><span class="p">.</span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">media</span>
+</span><span id="__span-23-3"><span class="w">            </span><span class="k">FROM</span><span class="w"> </span><span class="n">detalle_pedido</span><span class="w"> </span><span class="n">D2</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">D2</span><span class="p">.</span><span class="n">num_ped</span><span class="p">)</span><span class="w"> </span><span class="n">M</span>
+</span><span id="__span-23-4"><span class="k">ON</span><span class="w"> </span><span class="n">M</span><span class="p">.</span><span class="n">num_ped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">D1</span><span class="p">.</span><span class="n">num_ped</span>
+</span><span id="__span-23-5"><span class="k">WHERE</span><span class="w"> </span><span class="n">D1</span><span class="p">.</span><span class="n">cantidad</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">M</span><span class="p">.</span><span class="n">media</span><span class="p">;</span>
+</span></code></pre></div>
+<p>La clave está en el <code>JOIN</code> de las tablas: con <code>ON M.num_ped = D1.num_ped</code> se une cada media a su pedido correspondiente y se puede comparar la cantidad con la media anexada.</p>
+<p>Puesto que las consultas correlacionadas se ejecutan por cada fila mientras que la tabla derivada se ejecuta una única vez, la eficiencia de la tabla derivada es mayor en términos generales. Como siempre, la optimización de las consultas del SGBD, o incluso la existencia de índices, podría variar este comportamiento.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Aunque se ha estado comentando sobre la eficiencia de las distintas posibilidades y estructuras a usar en las consultas, esto se ha hecho para poder entender mejor las subconsultas y por motivos puramente didácticos. <strong>Mientras las consultas sean funcionales y cumplan con los requisitos que se piden, sin redundancias innecesarias o errores, se considerarán igualmente correctas.</strong></p>
+<p>El análisis de la eficiencia de las consultas es una importante tarea que se realiza en entornos productivos, pero depende de demasiados factores como para trabajarla en profundidad en este curso.</p>
+</div>
+<h2 id="154-dql-en-sentencias-dml">15.4. DQL en sentencias DML</h2>
+<p>En las instrucciones DML también se pueden usar subconsultas para filtrar, redistribuir o agrupar los datos para la operación, siempre que estén incluidos en alguna tabla de la base de datos.</p>
+<h3 id="1541-insert">15.4.1. INSERT</h3>
+<p>Es posible insertar en una tabla los resultados de una subconsulta; a esta operación se la denomina <strong>adición de datos por subconsulta</strong>. La sintaxis es:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-24-1"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">nombre_tabla</span><span class="w"> </span><span class="p">[(</span><span class="n">columna1</span><span class="p">,</span><span class="w"> </span><span class="n">columna2</span><span class="p">,</span><span class="w"> </span><span class="err">…</span><span class="p">)]</span>
+</span><span id="__span-24-2"><span class="n">consulta</span>
+</span></code></pre></div>
+<p>Cabe notar que esta estructura <strong>no lleva la palabra <code>VALUES</code></strong>. Evidentemente, la consulta debe devolver la misma cantidad de columnas que se hayan especificado en el <code>INSERT</code> o que la propia tabla de destino, si no se especifican. Además, estos campos deben coincidir en tipo de datos y orden.</p>
+<p>Por ejemplo, supongamos que se ha creado una tabla <code>empleados_inf</code> con los mismos campos que la vista del apartado de vistas y se desea copiar allí los empleados del departamento de informática; se podría hacer así:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-25-1"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">empleados_inf</span><span class="w"> </span><span class="p">(</span><span class="n">dni</span><span class="p">,</span><span class="w"> </span><span class="n">nombre_emp</span><span class="p">,</span><span class="w"> </span><span class="n">dpt</span><span class="p">)</span>
+</span><span id="__span-25-2"><span class="k">SELECT</span><span class="w"> </span><span class="n">dni</span><span class="p">,</span><span class="w"> </span><span class="n">nombre_emp</span><span class="p">,</span><span class="w"> </span><span class="n">dpt</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">empleados</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">dpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'INF'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Mientras el tipo de datos y los campos sean compatibles, los datos pueden venir de cualquier subconsulta, con varias tablas, agrupaciones o cualquier otra operación; también se pueden usar subconsultas o vistas.</p>
+<h3 id="1542-update">15.4.2. UPDATE</h3>
+<p>En las actualizaciones de datos se pueden usar subconsultas tanto en el filtro (<code>WHERE</code>) que determina qué filas se van a actualizar, como en el valor (<code>SET</code>) que se va a asignar a las columnas. En el caso del <code>SET</code> la subconsulta debe devolver un único valor compatible con la columna que se actualiza.</p>
+<div class="admonition warning">
+<p class="admonition-title">Atención</p>
+<p>Existe un límite en MySQL: <strong>no se pueden usar consultas que lean la misma tabla que se está actualizando</strong>. Esto se debe a que se estarían leyendo y actualizando los datos de la misma tabla a la vez, con lo que se podría entrar en un bucle infinito y en numerosas contradicciones.</p>
+</div>
+<p>Por ejemplo, si se quiere actualizar el departamento de los empleados del mismo departamento que <em>Mariano Sanz</em> a <code>INF</code>, no se puede hacer directamente con una consulta, puesto que esta usa la propia tabla <code>empleados</code>. En cambio, para cambiar a los empleados del departamento <code>INF</code> al departamento que lleva por nombre <em>Informática</em> no hay problema, pues la consulta usa la tabla <code>departamentos</code> y no <code>empleados</code>.</p>
+<p>Se usan estos ejemplos un poco absurdos para evitar que la actualización realice cambios reales, puesto que en ambas actualizaciones se "modifica" a <code>INF</code> el departamento de los empleados de ese mismo departamento.</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-26-1"><span class="hll">mysql&gt; UPDATE empleados SET dpt = 'INF'
+</span></span><span id="__span-26-2"><span class="hll">mysql&gt; WHERE dpt = (SELECT dpt FROM empleados WHERE nombre_emp = 'Mariano Sanz');
+</span></span><span id="__span-26-3"><span class="hll">ERROR 1093 (HY000): You can't use target table 'empleados' for update in FROM clause
+</span></span><span id="__span-26-4">
+</span><span id="__span-26-5">mysql&gt; UPDATE empleados SET dpt = (SELECT cod_dpt FROM departamentos
+</span><span id="__span-26-6">mysql&gt;                             WHERE nombre_dpt = 'Informática')
+</span><span id="__span-26-7">mysql&gt; WHERE dpt = 'INF';
+</span><span id="__span-26-8">Query OK, 0 rows affected (0,00 sec)
+</span><span id="__span-26-9">Rows matched: 2  Changed: 0  Warnings: 0
+</span></code></pre></div>
+<p>Curiosamente, para evitar la limitación de la consulta que usa la misma tabla que se está actualizando, se puede usar una <strong>tabla derivada</strong>. La tabla derivada sí que puede usar la propia tabla a actualizar, puesto que primero se calcula la tabla derivada y ya después se procede a actualizar las filas de la tabla original, con lo que la consulta ya no se ve afectada por los datos actualizados.</p>
+<p>Si se repite la actualización anterior con una tabla derivada, MySQL ya es capaz de realizarla (aunque no haga cambios reales, como ya se ha comentado).</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-27-1">mysql&gt; UPDATE empleados SET dpt = 'INF'
+</span><span id="__span-27-2">mysql&gt; WHERE dpt = (SELECT E.dpt FROM (SELECT dpt FROM empleados
+</span><span id="__span-27-3">mysql&gt;                                 WHERE nombre_emp = 'Mariano Sanz') E);
+</span><span id="__span-27-4">Query OK, 0 rows affected (0,00 sec)
+</span><span id="__span-27-5">Rows matched: 2  Changed: 0  Warnings: 0
+</span></code></pre></div>
+<h3 id="1543-delete">15.4.3. DELETE</h3>
+<p>En la eliminación de datos también se pueden usar subconsultas en el filtro (<code>WHERE</code>) que determina qué filas se van a eliminar. De nuevo, tanto la limitación de usar en la consulta la tabla de la que se está eliminando información como la posibilidad de usar una tabla derivada para esquivarla se aplican aquí.</p>
+<p>Hay empleados del departamento de informática que son responsables de proyecto, lo que evita que se los elimine por la restricción de clave ajena. Se elige esta vez usar una transacción para eliminar a todos los empleados del mismo departamento que <em>Roberto Milán</em> (aunque en realidad es solo él mismo) y deshacer el cambio con <code>ROLLBACK</code> para no afectar a la tabla.</p>
+<div class="language-text cmd highlight"><pre><span></span><code><span id="__span-28-1">mysql&gt; START TRANSACTION;
+</span><span id="__span-28-2">Query OK, 0 rows affected (0,00 sec)
+</span><span id="__span-28-3">
+</span><span id="__span-28-4"><span class="hll">mysql&gt; DELETE FROM empleados WHERE dpt = (SELECT dpt FROM empleados
+</span></span><span id="__span-28-5"><span class="hll">mysql&gt;                                    WHERE nombre_emp = 'Roberto Milán');
+</span></span><span id="__span-28-6"><span class="hll">ERROR 1093 (HY000): You can't use target table 'empleados' for update in FROM clause
+</span></span><span id="__span-28-7"><span class="hll">
+</span></span><span id="__span-28-8">mysql&gt; DELETE FROM empleados
+</span><span id="__span-28-9">mysql&gt; WHERE dpt = (SELECT E.dpt FROM (SELECT dpt FROM empleados
+</span><span id="__span-28-10">mysql&gt;                                 WHERE nombre_emp = 'Roberto Milán') E);
+</span><span id="__span-28-11">Query OK, 1 row affected (0,00 sec)
+</span><span id="__span-28-12">
+</span><span id="__span-28-13">mysql&gt; ROLLBACK;
+</span><span id="__span-28-14">Query OK, 0 rows affected (0,00 sec)
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Aunque a priori pueda parecer extraño, el uso de subconsultas en las instrucciones DML es una práctica muy común en el día a día de todo administrador de una base de datos o de un desarrollador de software con acceso directo (o indirecto, vía software) a la misma.</p>
+<p>Algunos SGBD, como MySQL, incluyen también la posibilidad de realizar borrados y actualizaciones en varias tablas a la vez con una nomenclatura específica, pero el estudio de estas instrucciones no se considera necesario para los contenidos de este curso.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "content.code.annotate", "navigation.tracking", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../js/toc-toggle.js"></script>
+      
+    
+  </body>
+</html>

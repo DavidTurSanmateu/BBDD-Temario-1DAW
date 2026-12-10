@@ -3899,35 +3899,40 @@
 </ol>
 <h3 id="bateria-de-consultas-a4">Batería de consultas A.4</h3>
 <ol start="31">
-<li>Mostrar el código y el nombre de los 10 primeros productos según el orden alfabético de su nombre. En caso de nombres repetidos, ordenar por código.</li>
-<li>Mostrar el nombre, la ciudad y el país de los 5 primeros clientes de un listado ordenado alfabéticamente por nombre de cliente y, en caso de coincidencia, por código.</li>
-<li>Mostrar el nombre, los apellidos y el puesto de los empleados que ocupan las posiciones 6 a 10 en un listado ordenado por primer apellido, segundo apellido, nombre y código.</li>
-<li>Mostrar el precio de venta más alto de todos los productos, en una columna denominada "Precio_maximo". Resolverlo sin utilizar funciones agregadas.</li>
-<li>Mostrar la fecha del primer pedido registrado, utilizando <code>LIMIT</code>. Comprobar el resultado con una segunda consulta que utilice una función agregada.</li>
-<li>Mostrar el límite de crédito más bajo de los clientes, utilizando <code>LIMIT</code>. Ten en cuenta cómo se ordenan los valores nulos.</li>
-<li>Mostrar la fecha de entrega más antigua de los pedidos en estado Entregado, utilizando <code>LIMIT</code>. Recuerda que hemos detectado pedidos entregados sin fecha de entrega.</li>
-<li>Mostrar los 5 precios de venta distintos más altos de la gama "Herramientas".</li>
-<li>Mostrar el segundo límite de crédito más alto que tiene algún cliente. Si varios clientes comparten el límite más alto, este solo debe contar una vez.</li>
-<li>Los productos se van a publicar en un catálogo con 15 productos por página. Mostrar el código, nombre, gama y precio de venta de los productos de la tercera página, ordenando por gama, nombre y código.</li>
+<li>Mostrar cuántos productos hay en total, en una columna denominada "Num_de_Productos".</li>
+<li>Mostrar el precio de venta más alto y el más bajo de todos los productos, en las columnas "maximo" y "minimo".</li>
+<li>Mostrar cuántos clientes tienen registrado un límite de crédito, con el alias num_clientes.</li>
+<li>Mostrar en cuántos países distintos tenemos clientes, con el alias num_paises.</li>
+<li>Mostrar el importe total de los pagos realizados durante el año 2025, con el alias total_pagado.</li>
+<li>Mostrar el precio medio de venta de los productos de la gama "Herramientas", con el alias precio_medio.</li>
+<li>Mostrar, en una sola consulta, el número de pagos realizados mediante PayPal y su importe total, medio, máximo y mínimo, utilizando un alias para cada columna.</li>
+<li>Mostrar cuántos pedidos hay en estado Entregado y cuántos de ellos tienen registrada la fecha de entrega. Explica a qué se debe una posible diferencia entre ambos valores.</li>
+<li>Mostrar la valoración total del almacén de la gama "Herramientas" (suma de las unidades en stock multiplicadas por el precio del proveedor), con el alias importe_total.</li>
+<li>Mostrar, para el pedido 10, el número de líneas, el total de unidades pedidas y el importe total del pedido.</li>
 </ol>
 <h3 id="bateria-de-consultas-a5">Batería de consultas A.5</h3>
 <ol start="41">
-<li>Mostrar el mayor beneficio por unidad (precio de venta menos precio del proveedor) que se puede obtener con un producto de la gama "Frutales" que tenga stock. Utilizar <code>LIMIT</code> y el alias beneficio.</li>
-<li>Mostrar las 3 mayores valoraciones de almacén distintas (cantidad en stock multiplicada por precio del proveedor) de los productos de la gama "Herramientas", en una columna denominada "Importe". Excluir los productos sin precio de proveedor.</li>
-<li>Mostrar los 3 importes distintos más altos de los pagos realizados mediante PayPal o Transferencia durante el año 2025. Añadir una columna calculada que muestre cada importe incrementado un 5 %, utilizando el alias cantidad_incrementada.</li>
-<li>Mostrar la fecha de pedido más reciente de entre los pedidos que se entregaron después de la fecha esperada.</li>
-<li>Mostrar el código, nombre, cantidad en stock y precio de venta con un 21 % de incremento (precio_iva) de los productos cuyo nombre contenga la letra a, que no pertenezcan a las gamas Ornamentales ni Frutales y que tengan entre 100 y 500 unidades en stock. Ordenar por precio_iva descendente y por código, y mostrar únicamente las filas 11 a 15.</li>
+<li>Mostrar el código y el nombre de los 10 primeros productos según el orden alfabético de su nombre. En caso de nombres repetidos, ordenar por código.</li>
+<li>Mostrar el nombre, los apellidos y el puesto de los 5 primeros empleados con puesto Representante Ventas, según un listado ordenado por primer apellido, segundo apellido, nombre y código.</li>
+<li>Los productos se van a publicar en un catálogo con 15 productos por página. Mostrar el código, nombre, gama y precio de venta con un 21 % de incremento (precio_iva) de los productos de la primera página, ordenando por gama, nombre y código.</li>
+<li>Mostrar los 5 precios de venta distintos más altos de la gama "Herramientas".</li>
+<li>Mostrar los 3 límites de crédito distintos más altos de los clientes de España, Francia o Portugal.</li>
 <li>Ejecuta la siguiente consulta y explica su resultado. ¿Calcula la suma de los precios de los 10 primeros productos? Justifica la respuesta.</li>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">precio_venta</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">producto</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
-</span></code></pre></div>
-<li>Se quiere mostrar el listado de productos de la gama "Herramientas" en páginas de 5 productos, ordenado por nombre y código. Primero, obtener con una consulta cuántos productos hay en la gama. Después, calcular cuántas páginas se necesitan y mostrar únicamente la última.</li>
+<div class="language-text highlight"><pre><span></span><code>```sql
+SELECT SUM(precio_venta) AS total FROM productos LIMIT 10;
+```
+</code></pre></div>
+<li>Se quiere mostrar el listado de productos de la gama "Herramientas" en páginas de 5 productos, ordenado por nombre y código. Primero, obtener con una consulta cuántos productos hay en la gama. Después, calcular cuántas páginas se necesitan y mostrar la primera.</li>
 <li>Un compañero utiliza la siguiente consulta para saber cuál es el producto más caro:</li>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><span class="k">SELECT</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">precio_venta</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">producto</span>
-</span><span id="__span-3-2"><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">precio_venta</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span></code></pre></div>
-<p>Explica por qué es una mala práctica. Obtén correctamente el precio máximo y, con una segunda consulta, cuenta cuántos productos tienen ese precio.</p>
-<li>Mostrar el nombre, gama y precio de venta de <strong>todos</strong> los productos que tengan el segundo precio de venta más alto. Puedes utilizar dos consultas: la primera para obtener ese precio y la segunda para mostrar los productos, escribiendo a mano el valor obtenido. ¿Qué inconveniente tiene esta solución si cambian los precios?</li>
-<li>Mostrar el segundo mayor valor distinto del margen total del stock (cantidad en stock multiplicada por la diferencia entre el precio de venta y el precio del proveedor), con el alias margen_total. Considerar solo los productos cuyo nombre comience por una letra entre la A y la M, que no pertenezcan a las gamas Ornamentales ni Frutales, tengan más de 25 unidades en stock, un precio de venta entre 40 y 500 euros (ambos incluidos) y superior al doble del precio del proveedor.</li>
+<div class="language-text highlight"><pre><span></span><code>```sql
+SELECT nombre, precio_venta FROM productos
+ORDER BY precio_venta DESC LIMIT 1;
+```
+
+Explica por qué es una mala práctica. Obtén correctamente el precio máximo y, con una segunda consulta, cuenta cuántos productos tienen ese precio.
+</code></pre></div>
+<li>Mostrar el nombre, gama y precio de venta de <strong>todos</strong> los productos que tengan el precio de venta más alto. Utiliza dos consultas: la primera, con <code>LIMIT</code>, para obtener ese precio y la segunda para mostrar los productos, escribiendo a mano el valor obtenido. ¿Qué inconveniente tiene esta solución si cambian los precios?</li>
+<li>Mostrar los 3 mayores valores distintos del margen total del stock (cantidad en stock multiplicada por la diferencia entre el precio de venta y el precio del proveedor), con el alias margen_total. Considerar solo los productos cuyo nombre comience por una letra entre la A y la M, que no pertenezcan a las gamas Ornamentales ni Frutales, tengan más de 25 unidades en stock, un precio de venta entre 40 y 500 euros (ambos incluidos) y superior al doble del precio del proveedor.</li>
 </ol>
 
 
