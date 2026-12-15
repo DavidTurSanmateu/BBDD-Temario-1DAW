@@ -4115,8 +4115,8 @@
 <p>La explicación es bastante simple: el hecho de que la subconsulta esté vacía o devuelva valores no se puede comparar con otros valores, y por otro lado, si la consulta no es correlacionada entonces todas las filas de la consulta principal pasan el filtro o no lo pasa ninguna, sin depender en absoluto de ellas, solo de la subconsulta, que es independiente. Un filtro así no suele ser útil; su utilidad es ver para cada fila si una consulta correlacionada con los valores de la misma devuelve valores o no.</p>
 <p>Volviendo al ejemplo usado con el <code>[NOT] IN</code>, si queremos mostrar los productos que no se han vendido nunca, podemos usar la siguiente alternativa:</p>
 <div class="language-text cmd highlight"><pre><span></span><code><span id="__span-14-1">mysql&gt; SELECT ref_prod, nombre_prod FROM producto P1
-</span><span id="__span-14-2">mysql&gt; WHERE NOT EXISTS (SELECT 1 FROM detalle_pedido D1
-</span><span id="__span-14-3">mysql&gt;                   WHERE D1.ref_prod = P1.ref_prod);
+</span><span id="__span-14-2">    -&gt; WHERE NOT EXISTS (SELECT 1 FROM detalle_pedido D1
+</span><span id="__span-14-3">    -&gt;                   WHERE D1.ref_prod = P1.ref_prod);
 </span><span id="__span-14-4">+----------+-------------+
 </span><span id="__span-14-5">| ref_prod | nombre_prod |
 </span><span id="__span-14-6">+----------+-------------+

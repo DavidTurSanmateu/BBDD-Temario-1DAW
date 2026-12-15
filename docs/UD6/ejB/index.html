@@ -3586,10 +3586,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#bateria-de-consultas-b1" class="md-nav__link">
+  <a href="#bateria-de-consultas-b1-join" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Batería de consultas B.1
+        Batería de consultas B.1. JOIN
       
     </span>
   </a>
@@ -3597,10 +3597,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bateria-de-consultas-b2" class="md-nav__link">
+  <a href="#bateria-de-consultas-b2-group-by" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Batería de consultas B.2
+        Batería de consultas B.2. GROUP BY
       
     </span>
   </a>
@@ -3677,10 +3677,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#bateria-de-consultas-b1" class="md-nav__link">
+  <a href="#bateria-de-consultas-b1-join" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Batería de consultas B.1
+        Batería de consultas B.1. JOIN
       
     </span>
   </a>
@@ -3688,10 +3688,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bateria-de-consultas-b2" class="md-nav__link">
+  <a href="#bateria-de-consultas-b2-group-by" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Batería de consultas B.2
+        Batería de consultas B.2. GROUP BY
       
     </span>
   </a>
@@ -3729,7 +3729,7 @@
     <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"/><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06z"/></svg></span> Descargar script
 </a></p>
 <p>Realiza las siguientes consultas, esta vez aplicando las cláusulas <code>JOIN</code>, <code>GROUP BY</code> y <code>HAVING</code>:</p>
-<h3 id="bateria-de-consultas-b1">Batería de consultas B.1</h3>
+<h3 id="bateria-de-consultas-b1-join">Batería de consultas B.1. JOIN</h3>
 <ol>
 <li>
 <p>Mostrar el nombre y el primer apellido de cada empleado junto con la ciudad de la oficina en la que trabaja. Ordenar por ciudad y, dentro de cada ciudad, por primer apellido.</p>
@@ -3744,26 +3744,56 @@
 <p>Mostrar el código, la fecha de pedido y el nombre del cliente de todos los pedidos con estado "Rechazado". Ordenar por fecha de pedido.</p>
 </li>
 <li>
-<p>Mostrar cuántos pedidos hay en cada estado, utilizando el alias "num_pedidos". Ordenar de mayor a menor número de pedidos.</p>
+<p>Mostrar el código, el nombre y el stock de los productos que no aparecen en ningún pedido. Ordenar por nombre.</p>
 </li>
 <li>
-<p>Mostrar cuántos clientes tenemos en cada país, utilizando el alias "num_clientes". Ordenar de mayor a menor número de clientes y, en caso de empate, alfabéticamente por país.</p>
+<p>Mostrar la ciudad de todas las oficinas junto con el nombre y el primer apellido de sus empleados. Deben aparecer también las oficinas sin empleados. Ordenar por ciudad y apellido, y explica qué valores aparecen en las oficinas vacías.</p>
 </li>
 <li>
-<p>Mostrar el total de unidades en stock de cada gama de producto, utilizando el alias "unidades". Ordenar alfabéticamente por gama.</p>
+<p>Mostrar el número de línea, el nombre del producto, la cantidad, el precio por unidad y el importe (columna "importe") de cada línea del pedido 100. Ordenar por número de línea.</p>
 </li>
 <li>
-<p>Mostrar, para cada gama de producto, su precio de venta medio, máximo y mínimo, con los alias "precio_medio", "precio_max" y "precio_min". Ordenar alfabéticamente por gama.</p>
+<p>Mostrar el nombre de cada empleado y el de su jefe, con los alias "empleado" y "jefe". Deben aparecer todos los empleados. Indica quién no tiene jefe.</p>
 </li>
 <li>
-<p>Mostrar el nombre de cada cliente junto con el importe total de los pagos que ha realizado, utilizando el alias "total_pagado". Ordenar de mayor a menor importe pagado.</p>
+<p>Mostrar el nombre y la ciudad de los clientes que no han realizado ningún pedido.</p>
 </li>
 <li>
-<p>Mostrar la ciudad de cada oficina junto con el número de empleados que trabajan en ella, utilizando el alias "num_empleados". Ordenar de mayor a menor número de empleados.</p>
+<p>Mostrar todas las gamas de producto junto con el nombre de sus productos. Deben aparecer también las gamas sin productos. Ordenar por gama y nombre de producto.</p>
+</li>
+<li>
+<p>Mostrar el nombre del cliente, la forma de pago, la fecha y la cantidad de los pagos realizados por clientes de España. Ordenar por fecha de pago.</p>
+</li>
+<li>
+<p>Mostrar el nombre, el primer apellido y el puesto de los empleados que no representan a ningún cliente.</p>
+</li>
+<li>
+<p>Mostrar todas las parejas posibles formadas por un representante de ventas y un cliente de Valencia. Ordenar por el apellido del representante y el nombre del cliente.</p>
+</li>
+<li>
+<p>Mostrar el código del pedido, el nombre del cliente y los días de retraso (columna "dias_retraso") de los pedidos entregados después de la fecha esperada.</p>
+</li>
+<li>
+<p>Mostrar el nombre de todos los clientes y, si los tienen, los pagos realizados desde el 1 de marzo de 2026. Comprueba qué ocurre si la condición de la fecha se escribe en el WHERE y explica la diferencia.</p>
+</li>
+<li>
+<p>Mostrar el nombre de cada cliente, el nombre y el primer apellido de su representante de ventas y la ciudad de la oficina en la que trabaja este. Ordenar por ciudad y, dentro de cada ciudad, por nombre del cliente.</p>
+</li>
+<li>
+<p>Mostrar el código y la fecha de cada pedido, el nombre del cliente y el primer apellido de su representante. Deben aparecer todos los pedidos, aunque el cliente no tenga representante. Ordenar por fecha de pedido.</p>
+</li>
+<li>
+<p>Mostrar el nombre del producto, el código del pedido, la fecha y la cantidad de las líneas correspondientes a pedidos con estado "Entregado". Ordenar por nombre del producto y fecha.</p>
+</li>
+<li>
+<p>Mostrar la fecha, la cantidad y la forma de cada pago, junto con el nombre del cliente y el primer apellido de su representante de ventas. Ordenar por fecha de pago.</p>
+</li>
+<li>
+<p>Mostrar la descripción de cada gama, el nombre de sus productos y la cantidad pedida en cada línea de pedido. Deben aparecer también las gamas sin productos y los productos nunca pedidos. Ordenar por gama y nombre del producto.</p>
 </li>
 </ol>
-<h3 id="bateria-de-consultas-b2">Batería de consultas B.2</h3>
-<ol start="11">
+<h3 id="bateria-de-consultas-b2-group-by">Batería de consultas B.2. GROUP BY</h3>
+<ol start="21">
 <li>Mostrar los países en los que tenemos más de 5 clientes, junto con el número de clientes de cada uno (alias "num_clientes"). Ordenar de mayor a menor número de clientes.</li>
 <li>Mostrar el nombre de los clientes que han realizado más de 5 pedidos, junto con el número de pedidos de cada uno (alias "num_pedidos"). Ordenar por el nombre del cliente.</li>
 <li>Mostrar el nombre de <strong>todos</strong> los clientes junto con el número de pedidos que ha realizado cada uno (alias "num_pedidos"), incluyendo los que no han realizado ninguno. Ordenar de menor a mayor número de pedidos y, en caso de empate, por nombre del cliente. (Pista: fíjate en la diferencia entre <code>COUNT(*)</code> y <code>COUNT(columna)</code> cuando hay filas sin correspondencia.)</li>
